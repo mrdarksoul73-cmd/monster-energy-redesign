@@ -5,18 +5,29 @@
    ============================================================================ */
 #transition {
   position: fixed;
-  inset: 0;
-  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100vh;
+  z-index: 120;
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  transform: translateY(-110%);
+  background: var(--accent-yellow);
+  transform: translate3d(0, -110%, 0);
+  will-change: transform;
+}
+html.curtain-hold #transition {
+  transform: translate3d(0, 0%, 0);
 }
 #transition.is-entering {
-  animation: curtainIn 0.42s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  animation: curtainIn 0.36s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
 #transition.is-leaving {
-  animation: curtainOut 0.46s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  animation: curtainOut 0.44s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
 .transition__band--a {
   flex: 1;
@@ -28,12 +39,12 @@
   border-top: var(--border-ink);
 }
 @keyframes curtainIn {
-  from { transform: translateY(-105%); }
-  to   { transform: translateY(0%); }
+  from { transform: translate3d(0, -102%, 0); }
+  to   { transform: translate3d(0, 0%, 0); }
 }
 @keyframes curtainOut {
-  from { transform: translateY(0%); }
-  to   { transform: translateY(105%); }
+  from { transform: translate3d(0, 0%, 0); }
+  to   { transform: translate3d(0, 102%, 0); }
 }
 
 /* ============================================================================
