@@ -1,0 +1,567 @@
+/* Subscription Page — Diagonal Pink/Crimson Split + 3 Crimson Steps + Builder */
+
+.navPill.is-current-sub {
+  border-color: var(--ink);
+  background: #e72f63;
+  color: var(--surface-white);
+}
+.navPill.is-current-sub:hover {
+  background: #d02454;
+}
+
+.subMain {
+  background: var(--bg-cream);
+  overflow-x: hidden;
+}
+
+/* ============================================================================
+   1. Diagonal Pink (#f6b1cf) / Crimson (#e72f63) Hero Stage
+   ============================================================================ */
+.subHero {
+  position: relative;
+  min-height: clamp(640px, 88vh, 860px);
+  background: var(--accent-pink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 112px var(--gutter) 128px;
+}
+
+.subHero__slash {
+  position: absolute;
+  inset: 0;
+  background: #e72f63;
+  clip-path: polygon(0 78%, 100% 30%, 100% 100%, 0 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.subHero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.subHero__sideNote {
+  position: absolute;
+  left: 0;
+  top: 72%;
+  transform: translateY(-50%);
+  z-index: 4;
+  max-width: 220px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface-white);
+  background: rgba(14, 14, 14, 0.22);
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.subHero__headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(54px, 11.4vw, 186px);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  user-select: none;
+}
+.subWordMonster {
+  font-weight: 300;
+}
+.subWordMonster span {
+  display: inline-block;
+}
+
+.subHero__canWrap {
+  position: relative;
+  z-index: 5;
+  margin-top: clamp(-86px, -6vw, -44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.subHero__can {
+  height: clamp(250px, 31vw, 390px);
+  width: auto;
+  object-fit: contain;
+  transform: rotate(-9deg);
+  transition: transform 0.36s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.subHero__can:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.subHero__cta {
+  --btn-bg: var(--accent-yellow);
+  --btn-ink: var(--ink);
+  --btn-shadow: var(--ink);
+  position: relative;
+  z-index: 6;
+}
+
+/* Bottom Curved Cream Edge + Crisp Non-Stretched White Marquee */
+.subHero__ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(18px, 2.5vw, 34px);
+  z-index: 4;
+  width: 100%;
+  height: 90px;
+  pointer-events: none;
+}
+.subHero__ticker text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--surface-white);
+}
+.subHero__arch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 5;
+  width: 100%;
+  height: clamp(44px, 5vw, 72px);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   2. 3 Numbered Crimson Step Cards
+   ============================================================================ */
+.subSteps {
+  padding: clamp(56px, 6vw, 90px) var(--gutter) clamp(48px, 5vw, 72px);
+  background: var(--bg-cream);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.subSteps__head {
+  text-align: center;
+  margin-bottom: clamp(34px, 4vw, 54px);
+}
+.subSteps__eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+.subSteps__title {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(34px, 4.4vw, 68px);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.subSteps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 34px);
+  align-items: start;
+}
+
+.stepCard {
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  background: var(--surface-white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 310px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.stepCard:nth-child(1) { --tilt: -2.6deg; margin-top: 14px; }
+.stepCard:nth-child(2) { --tilt: 1.8deg; }
+.stepCard:nth-child(3) { --tilt: -2deg; margin-top: 18px; }
+.stepCard:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+
+.stepCard__head {
+  background: #e72f63;
+  color: var(--surface-white);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: var(--border-ink);
+}
+.stepCard__num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--surface-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.stepCard__label {
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.stepCard__body {
+  flex: 1;
+  padding: 26px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: center;
+}
+.stepCard__copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.stepCard__icon {
+  width: 68px;
+  height: 68px;
+  color: #e72f63;
+}
+
+/* ============================================================================
+   3. Interactive Subscription Builder
+   ============================================================================ */
+.subBuilderSection {
+  padding: 20px var(--gutter) clamp(64px, 7vw, 96px);
+  background: var(--bg-cream);
+}
+
+.subBuilder {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  border: var(--border-ink);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--surface-white);
+}
+
+.subBuilder__visual {
+  position: relative;
+  background: var(--builder-bg, var(--rosa-bg));
+  border-right: var(--border-ink);
+  padding: clamp(32px, 4vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  transition: background 0.35s ease;
+}
+.subBuilder__can {
+  max-height: 360px;
+  max-width: 86%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.36s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.subBuilder__visual:hover .subBuilder__can {
+  transform: translateY(-6px) rotate(-3deg) scale(1.03);
+}
+.subBuilder__seal {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: #e72f63;
+  border: var(--border-ink);
+  color: var(--surface-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-align: center;
+  transform: rotate(10deg);
+}
+
+.subBuilder__controls {
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.subBuilder__title {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 0.98;
+}
+
+.builderGroup__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.builderPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bPill {
+  height: 40px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+.bPill:hover {
+  transform: translateY(-1px);
+  background: var(--surface-white);
+}
+.bPill.is-active {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+.bPill__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 14, 14, 0.35);
+  flex-shrink: 0;
+}
+
+.builderPriceBar {
+  padding-top: 20px;
+  border-top: 1px solid var(--ink-20);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.builderPriceLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.builderPriceOld {
+  font-size: 18px;
+  color: var(--ink-60);
+  text-decoration: line-through;
+}
+.builderPriceNow {
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 500;
+  color: #e72f63;
+}
+.builderPricePer {
+  font-size: 13px;
+  color: var(--ink-60);
+}
+.builderShipNote {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-forest);
+}
+
+.builderSubmitBtn {
+  width: 100%;
+  --btn-bg: #e72f63;
+  --btn-ink: var(--surface-white);
+  --btn-shadow: var(--ink);
+}
+
+.builderDisclaimer {
+  margin: -10px 0 0;
+  font-size: 12px;
+  color: var(--ink-60);
+  text-align: center;
+}
+
+/* ============================================================================
+   4. Quick-Subscribe 3x2 Flavor Grid
+   ============================================================================ */
+.subCatalog {
+  background: var(--bg-cream);
+  padding: 12px 0 0;
+}
+.subCatalog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--gutter) 24px;
+  flex-wrap: wrap;
+}
+.subCatalog__heading {
+  margin: 0;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.subCatalog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--ink);
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+}
+.subCard {
+  background: var(--card-bg, var(--bg-cream));
+  color: var(--card-ink, var(--ink));
+  padding: 28px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 450px;
+  text-align: center;
+}
+.subCard__link {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: inherit;
+}
+.subCard__imgWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px 0;
+  width: 100%;
+}
+.subCard__imgWrap img {
+  max-height: 270px;
+  max-width: 88%;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.subCard:hover .subCard__imgWrap img {
+  transform: translateY(-8px) rotate(-3deg) scale(1.04);
+}
+.subCard__btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--surface-white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.subCard__btn:hover {
+  background: #e72f63;
+  color: var(--surface-white);
+  border-color: var(--ink);
+}
+
+/* ============================================================================
+   Responsive
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .subHero__sideNote {
+    position: static;
+    transform: none;
+    max-width: 420px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .subSteps__grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .stepCard:nth-child(n) {
+    --tilt: 0deg;
+    margin-top: 0;
+    min-height: auto;
+  }
+  .subBuilder {
+    grid-template-columns: 1fr;
+  }
+  .subBuilder__visual {
+    border-right: 0;
+    border-bottom: var(--border-ink);
+    min-height: 320px;
+  }
+  .subCatalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .subHero {
+    padding: 104px var(--gutter) 108px;
+    min-height: 600px;
+  }
+  .subHero__headline {
+    -webkit-text-stroke: 0;
+  }
+  .subCatalog__grid {
+    grid-template-columns: 1fr;
+  }
+  .subCard {
+    min-height: 400px;
+  }
+}

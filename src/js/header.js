@@ -296,16 +296,18 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
     if (stepBtn) {
       const id = stepBtn.getAttribute('data-id');
       const pack = Number(stepBtn.getAttribute('data-pack') || 12);
+      const cadence = stepBtn.getAttribute('data-cadence') || null;
       const delta = Number(stepBtn.getAttribute('data-qty-step'));
-      const cur = getCart().find((i) => i.id === id && (i.pack || 12) === pack);
-      if (cur) setCartQty(id, cur.qty + delta, pack);
+      const cur = getCart().find((i) => i.id === id && (i.pack || 12) === pack && (i.cadence || null) === cadence);
+      if (cur) setCartQty(id, cur.qty + delta, pack, cadence);
       return;
     }
 
     const rmBtn = e.target.closest('[data-remove-id]');
     if (rmBtn) {
       const pack = Number(rmBtn.getAttribute('data-pack') || 12);
-      removeFromCart(rmBtn.getAttribute('data-remove-id'), pack);
+      const cadence = rmBtn.getAttribute('data-cadence') || null;
+      removeFromCart(rmBtn.getAttribute('data-remove-id'), pack, cadence);
       return;
     }
 
