@@ -117,14 +117,16 @@ function buildCardMarkup(p) {
         <span class="colCard__badge">${p.badge}</span>
         <span class="colCard__vol">${p.packLabel}</span>
       </div>
-      <div class="colCard__head">
-        <h2 class="titreProduit colCard__title">${p.name}</h2>
-        <p class="colCard__subtitle">${p.subtitle}</p>
-      </div>
-      <div class="colCard__visual">
-        <img class="colCard__can" src="${p.studio}" alt="${p.name} ${p.volume}" />
-        ${stickerHtml}
-      </div>
+      <a class="colCard__link" href="./product.html?id=${p.id}" data-nav-page aria-label="View ${p.name} details">
+        <div class="colCard__head">
+          <h2 class="titreProduit colCard__title">${p.name}</h2>
+          <p class="colCard__subtitle">${p.subtitle}</p>
+        </div>
+        <div class="colCard__visual">
+          <img class="colCard__can" src="${p.studio}" alt="${p.name} ${p.volume}" />
+          ${stickerHtml}
+        </div>
+      </a>
       <div class="colCard__foot">
         <div class="colCard__stats">${p.caffeine} caffeine &nbsp;•&nbsp; ${p.sugar}</div>
         <div class="colCard__actions">

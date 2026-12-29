@@ -2,7 +2,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PRODUCTS, HERO_FLAVORS, getProductById } from './data.js';
-import { initShell, showToast } from './header.js';
+import { initShell, navigateWithCurtain } from './header.js';
 import { HeroCanViewer } from './can3d.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -388,34 +388,22 @@ const sliderTrack = document.getElementById('productsTrack');
 if (sliderTrack) {
   sliderTrack.innerHTML = PRODUCTS.map((p) => `
     <article class="prodCard" style="background:${p.bg};--card-ink:${p.cardInk}">
-      <h3 class="titreProduit prodCard__title">${p.name}</h3>
-      <div class="prodCard__imgWrap">
-        <img src="${p.studio}" alt="${p.name}" loading="lazy" />
-      </div>
+      <a class="prodCard__link" href="./shop.html?product=${p.id}" data-nav-page aria-label="View ${p.name} on Shop page">
+        <h3 class="titreProduit prodCard__title">${p.name}</h3>
+        <div class="prodCard__imgWrap">
+          <img src="${p.studio}" alt="${p.name}" loading="lazy" />
+        </div>
+      </a>
       <div class="prodCard__actions">
         <button type="button" class="prodCard__discover" data-quick-add="${p.id}">
           Add to cart • $${p.price.toFixed(2)}
         </button>
-        <button type="button" class="prodCard__discover" style="padding:0 14px;" aria-label="View ${p.name}" data-view-flavor="${p.id}">
+        <a class="prodCard__discover" style="padding:0 14px;" href="./shop.html?product=${p.id}" data-nav-page aria-label="View ${p.name} on Shop page">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </button>
+        </a>
       </div>
     </article>`).join('');
 }
-
-sliderTrack?.addEventListener('click', (e) => {
-  const vf = e.target.closest('[data-view-flavor]');
-  if (!vf) return;
-  const id = vf.dataset.viewFlavor;
-  const idx = HERO_FLAVORS.findIndex((f) => f.id === id);
-  if (idx >= 0) {
-    applyFlavor(idx, 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    showToast(`Spinning ${getProductById(id).name} — full PDP coming next!`);
-  } else {
-    showToast('Variety Pack PDP coming next!');
-  }
-});
 
 document.getElementById('sliderPrev')?.addEventListener('click', () => {
   const cardW = sliderTrack?.querySelector('.prodCard')?.offsetWidth || 420;
