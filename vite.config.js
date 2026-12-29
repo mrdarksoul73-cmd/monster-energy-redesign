@@ -10,6 +10,7 @@ export default defineConfig({
         shop: resolve(__dirname, 'shop.html'),
         product: resolve(__dirname, 'product.html'),
         subscribe: resolve(__dirname, 'subscribe.html'),
+        ingredients: resolve(__dirname, 'ingredients.html'),
       },
     },
   },

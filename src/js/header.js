@@ -76,7 +76,7 @@ const LEARN_CARDS = [
   {
     label: 'Ingredients',
     bg: '#ffd372',
-    note: 'Ingredients & Story page — coming next!',
+    href: './ingredients.html',
     svg: `<svg viewBox="0 0 160 160" fill="none">
       <ellipse cx="80" cy="134" rx="34" ry="6" fill="#0e0e0e" opacity="0.22"/>
       <path d="M80 132V30" stroke="#195e1c" stroke-width="7" stroke-linecap="round"/>
@@ -160,11 +160,17 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
   // Populate Learn Mega-Menu Cards
   const learnGrid = document.getElementById('learnMenuGrid');
   if (learnGrid) {
-    learnGrid.innerHTML = LEARN_CARDS.map((c) => `
-      <button type="button" class="learnCard" style="border:0;background:transparent;padding:0;text-align:left;cursor:pointer;" data-learn-note="${c.note}">
-        <div class="learnCard__frame" style="background:${c.bg}">${c.svg}</div>
-        <div class="learnCard__label">${c.label}</div>
-      </button>`).join('');
+    learnGrid.innerHTML = LEARN_CARDS.map((c) =>
+      c.href
+        ? `<a class="learnCard" href="${c.href}" data-nav-page style="display:block;color:inherit;text-decoration:none;">
+            <div class="learnCard__frame" style="background:${c.bg}">${c.svg}</div>
+            <div class="learnCard__label">${c.label}</div>
+          </a>`
+        : `<button type="button" class="learnCard" style="border:0;background:transparent;padding:0;text-align:left;cursor:pointer;" data-learn-note="${c.note}">
+            <div class="learnCard__frame" style="background:${c.bg}">${c.svg}</div>
+            <div class="learnCard__label">${c.label}</div>
+          </button>`
+    ).join('');
   }
 
   // Populate Mobile Drawer Flavor Grid
