@@ -37,29 +37,101 @@ function setLenisLocked(locked) {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Preloader (#intro)
+// 2. Preloader (#intro) + Deferred Background Asset Preloading
 // ---------------------------------------------------------------------------
+let viewer = null;
+
+function scheduleBackgroundPreload() {
+  const schedule = window.requestIdleCallback
+    ? (cb) => window.requestIdleCallback(cb, { timeout: 1200 })
+    : (cb) => setTimeout(cb, 320);
+
+  // Trickle-load remaining flavor stickers first, then remaining 3D GLBs one-by-one
+  const extraStickers = HERO_FLAVORS.slice(1).flatMap((fl) => fl.stickers);
+  let sIdx = 0;
+  const loadNextSticker = () => {
+    if (sIdx >= extraStickers.length) {
+      schedule(() => viewer?.preloadRemaining());
+      return;
+    }
+    const pre = new Image();
+    pre.src = extraStickers[sIdx++];
+    const done = () => schedule(loadNextSticker);
+    if (pre.complete) done();
+    else {
+      pre.onload = done;
+      pre.onerror = done;
+    }
+  };
+  schedule(loadNextSticker);
+}
+
+function initViewerDeferred() {
+  if (!heroCanvas || viewer) return Promise.resolve();
+  viewer = new HeroCanViewer(heroCanvas, HERO_FLAVORS, {
+    reducedMotion,
+    initialFlavorId: HERO_FLAVORS[currentIdx].id,
+    autoStart: false,
+  });
+  return viewer.initialReady.catch(() => {});
+}
+
 function runPreloader() {
   const intro = document.getElementById('intro');
-  if (!intro) return;
-  if (reducedMotion) {
-    intro.classList.add('off');
-    setLenisLocked(false);
+  if (!intro) {
+    initViewerDeferred().then(() => {
+      viewer?.start();
+      explodeStickers(HERO_FLAVORS[currentIdx], { isInitial: true });
+      scheduleBackgroundPreload();
+    });
     return;
   }
-  setLenisLocked(true);
-  const letters = intro.querySelectorAll('.introLetter');
-  const palette = ['#95d600', '#88c1f8', '#f6b1cf', '#ffd372', '#f28382', '#0e0e0e'];
-  letters.forEach((el, idx) => {
-    setTimeout(() => {
-      el.style.color = palette[idx % (palette.length - 1)];
-      setTimeout(() => { el.style.color = '#0e0e0e'; }, 340);
-    }, 120 + idx * 75);
-  });
-  setTimeout(() => {
+  if (reducedMotion) {
     intro.classList.add('off');
+    intro.hidden = true;
     setLenisLocked(false);
-  }, 1280);
+    initViewerDeferred().then(() => {
+      viewer?.start();
+      explodeStickers(HERO_FLAVORS[currentIdx], { isInitial: true });
+      scheduleBackgroundPreload();
+    });
+    return;
+  }
+
+  setLenisLocked(true);
+  const minHold = new Promise((r) => setTimeout(r, 980));
+  const capHold = new Promise((r) => setTimeout(r, 2200));
+
+  // Yield 2 frames so #intro renders smoothly on GPU before WebGL context + PMREM init
+  let readyPromise = Promise.resolve();
+  const painted = new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  painted.then(() => {
+    readyPromise = initViewerDeferred();
+  });
+
+  const reveal = () => {
+    let closed = false;
+    const finishHide = () => {
+      if (closed) return;
+      closed = true;
+      intro.hidden = true;
+      // Wait until the opening burst settles before trickling off-screen assets
+      setTimeout(scheduleBackgroundPreload, 950);
+    };
+    intro.addEventListener('transitionend', finishHide, { once: true });
+    setTimeout(finishHide, 650);
+
+    viewer?.start();
+    requestAnimationFrame(() => {
+      intro.classList.add('off');
+      setLenisLocked(false);
+      explodeStickers(HERO_FLAVORS[currentIdx], { isInitial: true });
+    });
+  };
+
+  Promise.all([minHold, painted]).then(() => {
+    Promise.race([readyPromise, capHold]).then(reveal);
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -74,14 +146,111 @@ const heroStickers = document.querySelectorAll('.heroSticker');
 const heroDotsWrap = document.getElementById('heroDots');
 const heroCanvas = document.getElementById('heroCanCanvas');
 
-const viewer = heroCanvas ? new HeroCanViewer(heroCanvas, HERO_FLAVORS, { reducedMotion }) : null;
-
 // Build dot indicators
 if (heroDotsWrap) {
   heroDotsWrap.innerHTML = HERO_FLAVORS.map(
     (f, i) => `<button type="button" class="heroDot ${i === 0 ? 'is-active' : ''}" aria-label="Show ${f.name}" data-dot-idx="${i}"></button>`
   ).join('');
 }
+
+let burstToken = 0;
+
+function positionStickers(flavor) {
+  const isMobile = window.innerWidth <= 600;
+  heroStickers.forEach((el, sIdx) => {
+    const slot = flavor.stickerLayout[sIdx];
+    if (!slot) return;
+    el.style.left = `${isMobile ? slot.mLeft : slot.left}%`;
+    el.style.top = `${isMobile ? slot.mTop : slot.top}%`;
+    el.style.setProperty('--stk-scale', String(isMobile ? slot.mSize : slot.size));
+  });
+}
+
+function explodeStickers(flavor, { isInitial = false } = {}) {
+  const myToken = ++burstToken;
+  const stage = document.querySelector('.heroStickers');
+  const canWrap = document.querySelector('.heroCanWrap');
+  if (!stage || !canWrap) return;
+
+  heroStickers.forEach((el) => gsap.killTweensOf(el));
+  positionStickers(flavor);
+
+  if (reducedMotion) {
+    heroStickers.forEach((el, sIdx) => {
+      const slot = flavor.stickerLayout[sIdx];
+      gsap.set(el, { x: 0, y: 0, scale: 1, rotation: slot.rot, opacity: 1 });
+    });
+    return;
+  }
+
+  // Wait for updated image decode (fast if preloaded) so burst always starts visible
+  const ready = Array.from(heroStickers).map((el) => {
+    const img = el.querySelector('img');
+    return img.complete ? Promise.resolve() : img.decode().catch(() => {});
+  });
+
+  Promise.all(ready).then(() => {
+    if (myToken !== burstToken) return;
+    // Batch DOM writes first, then reads, then GSAP writes (zero forced layout thrashing)
+    heroStickers.forEach((el) => {
+      gsap.set(el, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 0 });
+    });
+
+    const stageRect = stage.getBoundingClientRect();
+    const canRect = canWrap.getBoundingClientRect();
+    const canCX = canRect.left + canRect.width / 2 - stageRect.left;
+    const canCY = canRect.top + canRect.height / 2 - stageRect.top;
+    const stickerRects = Array.from(heroStickers).map((el) => el.getBoundingClientRect());
+
+    heroStickers.forEach((el, sIdx) => {
+      const slot = flavor.stickerLayout[sIdx];
+      const rect = stickerRects[sIdx];
+      const restCX = rect.left + rect.width / 2 - stageRect.left;
+      const restCY = rect.top + rect.height / 2 - stageRect.top;
+
+      // Exact vector from 3D can center -> sticker's asymmetric resting spot
+      const fromX = canCX - restCX;
+      const fromY = canCY - restCY;
+      const outX = -fromX * 0.14;        // slight outward overshoot past rest
+      const outY = -fromY * 0.12 - 22;   // subtle upward loft before falling into place!
+      const spinSign = sIdx % 2 === 0 ? -1 : 1;
+      const delay = (isInitial ? 0.08 : 0.02) + sIdx * 0.04;
+
+      const tl = gsap.timeline({ delay });
+      // Phase 1: Explosive fast launch outward from behind the can, decelerating hard (expo.out)
+      tl.fromTo(
+        el,
+        {
+          x: fromX,
+          y: fromY,
+          scale: 0.16,
+          rotation: slot.rot + spinSign * 46,
+          opacity: 0,
+        },
+        {
+          x: outX,
+          y: outY,
+          scale: 1.12,
+          rotation: slot.rot - spinSign * 9,
+          opacity: 1,
+          duration: 0.58,
+          ease: 'expo.out',
+        }
+      )
+      // Phase 2: Decelerate & gently fall/settle into exact asymmetric resting spot
+      .to(el, {
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotation: slot.rot,
+        duration: 0.78,
+        ease: 'power3.out',
+      });
+    });
+  });
+}
+
+let isFirstApply = true;
 
 function applyFlavor(idx, dir = 1) {
   currentIdx = (idx + HERO_FLAVORS.length) % HERO_FLAVORS.length;
@@ -108,23 +277,71 @@ function applyFlavor(idx, dir = 1) {
     heroCtaLabel.textContent = `${f.shortName} — $${f.price.toFixed(2)}`;
   }
 
-  // Update 4 floating risograph stickers with crisp crossfade
-  heroStickers.forEach((el, sIdx) => {
-    const img = el.querySelector('img');
-    el.classList.add('is-leaving');
-    setTimeout(() => {
-      img.src = f.stickers[sIdx];
-      img.alt = `${f.name} illustration ${sIdx + 1}`;
-      el.classList.remove('is-leaving');
-    }, 180 + sIdx * 35);
-  });
-
   document.querySelectorAll('.heroDot').forEach((d, i) => {
     d.classList.toggle('is-active', i === currentIdx);
   });
 
   viewer?.loadFlavor(f.id, dir);
+
+  if (isFirstApply) {
+    isFirstApply = false;
+    // Set initial sources + layout; runPreloader() triggers the opening explosion & deferred preload!
+    positionStickers(f);
+    heroStickers.forEach((el, sIdx) => {
+      const img = el.querySelector('img');
+      img.src = f.stickers[sIdx];
+      img.alt = `${f.name} illustration ${sIdx + 1}`;
+    });
+    return;
+  }
+
+  // Pull old stickers briefly back toward the can, swap art, then explode new flavor out!
+  if (reducedMotion) {
+    heroStickers.forEach((el, sIdx) => {
+      const img = el.querySelector('img');
+      img.src = f.stickers[sIdx];
+      img.alt = `${f.name} illustration ${sIdx + 1}`;
+    });
+    explodeStickers(f);
+    return;
+  }
+
+  const snapToken = ++burstToken;
+  const stageRect = document.querySelector('.heroStickers').getBoundingClientRect();
+  const canRect = document.querySelector('.heroCanWrap').getBoundingClientRect();
+  const canCX = canRect.left + canRect.width / 2 - stageRect.left;
+  const canCY = canRect.top + canRect.height / 2 - stageRect.top;
+
+  gsap.to(heroStickers, {
+    x: (_i, el) => {
+      const r = el.getBoundingClientRect();
+      const curX = gsap.getProperty(el, 'x') || 0;
+      return curX + (canCX - (r.left + r.width / 2 - stageRect.left)) * 0.45;
+    },
+    y: (_i, el) => {
+      const r = el.getBoundingClientRect();
+      const curY = gsap.getProperty(el, 'y') || 0;
+      return curY + (canCY - (r.top + r.height / 2 - stageRect.top)) * 0.45;
+    },
+    scale: 0.35,
+    opacity: 0,
+    duration: 0.16,
+    ease: 'power2.in',
+    onComplete: () => {
+      if (snapToken !== burstToken) return;
+      heroStickers.forEach((el, sIdx) => {
+        const img = el.querySelector('img');
+        img.src = f.stickers[sIdx];
+        img.alt = `${f.name} illustration ${sIdx + 1}`;
+      });
+      explodeStickers(f);
+    },
+  });
 }
+
+window.addEventListener('resize', () => {
+  positionStickers(HERO_FLAVORS[currentIdx]);
+});
 
 document.getElementById('heroPrev')?.addEventListener('click', () => applyFlavor(currentIdx - 1, -1));
 document.getElementById('heroNext')?.addEventListener('click', () => applyFlavor(currentIdx + 1, 1));
@@ -214,30 +431,21 @@ if (!reducedMotion) {
     onUpdate: (self) => viewer?.setScrollProgress(self.progress),
   });
 
-  // Gentle parallax on the 4 tilted hero stickers while leaving hero
-  gsap.to('.heroSticker--tl', {
-    y: -70,
-    x: -24,
-    ease: 'none',
-    scrollTrigger: { trigger: '#homeHero', start: 'top top', end: 'bottom top', scrub: 0.6 },
-  });
-  gsap.to('.heroSticker--tr', {
-    y: -90,
-    x: 26,
-    ease: 'none',
-    scrollTrigger: { trigger: '#homeHero', start: 'top top', end: 'bottom top', scrub: 0.6 },
-  });
-  gsap.to('.heroSticker--bl', {
-    y: -45,
-    x: -18,
-    ease: 'none',
-    scrollTrigger: { trigger: '#homeHero', start: 'top top', end: 'bottom top', scrub: 0.6 },
-  });
-  gsap.to('.heroSticker--br', {
-    y: -55,
-    x: 22,
-    ease: 'none',
-    scrollTrigger: { trigger: '#homeHero', start: 'top top', end: 'bottom top', scrub: 0.6 },
+  // Gentle parallax on middle wrapper so it never conflicts with outer explosion GSAP tweens
+  const parallaxNodes = document.querySelectorAll('.heroStickerParallax');
+  const parallaxTargets = [
+    { y: -74, x: -26 },
+    { y: -96, x: 30 },
+    { y: -48, x: -20 },
+    { y: -62, x: 24 },
+  ];
+  parallaxNodes.forEach((node, i) => {
+    gsap.to(node, {
+      y: parallaxTargets[i].y,
+      x: parallaxTargets[i].x,
+      ease: 'none',
+      scrollTrigger: { trigger: '#homeHero', start: 'top top', end: 'bottom top', scrub: 0.6 },
+    });
   });
 
   // Toggle crisp white backing pill under sticky logo once scrolled past hero
