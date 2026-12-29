@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monster Energy — Unofficial Concept Redesign | Firstpage Studio</title>
+    <link rel="icon" type="image/png" href="./assets/brand/monster-claw-icon.png" />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/global.css" />
+    <link rel="stylesheet" href="./src/styles/home.css" />
+  </head>
+  <body class="heroDark">
+    <!-- SVG Page Transition Curtain -->
+    <div id="transition" aria-hidden="true">
+      <div class="transition__band--a"></div>
+      <div class="transition__band--b"></div>
+    </div>
+
+    <!-- Preloader (#intro) -->
+    <section id="intro" aria-label="Loading">
+      <div class="introStack">
+        <svg class="introSpark introSpark--1" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" />
+        </svg>
+        <svg class="introSpark introSpark--2" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" />
+        </svg>
+        <svg class="introSpark introSpark--3" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" />
+        </svg>
+        <svg class="introSpark introSpark--4" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" />
+        </svg>
+        <div class="introRow" aria-hidden="true">
+          <span class="introLetter">U</span><span class="introLetter">N</span><span class="introLetter">L</span><span class="introLetter">E</span><span class="introLetter">A</span><span class="introLetter">S</span><span class="introLetter">H</span>
+        </div>
+        <div class="introRow introRow--mid">
+          <span class="introSide">MONSTER</span>
+          <span>THE</span>
+          <span class="introSide">ENERGY</span>
+        </div>
+        <div class="introRow">BEAST</div>
+      </div>
+    </section>
+
+    <!-- Announcement Bar (.bandeau) -->
+    <div id="bandeau" class="bandeau">
+      <span>Unofficial concept redesign by Firstpage Studio &nbsp;•&nbsp; Free shipping on cases of 12+ cans</span>
+      <button id="bandeauClose" class="bandeau__close" type="button" aria-label="Dismiss announcement">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M2 2l10 10M12 2L2 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Floating Pill Header -->
+    <header class="siteHeader">
+      <a class="headerLogoWrap" href="#homeHero" aria-label="Monster Energy Home">
+        <img class="headerLogo" src="./assets/brand/monster-logo-full.png" alt="Monster Energy" />
+      </a>
+      <nav class="headerNav" aria-label="Primary navigation">
+        <button id="shopMenuBtn" class="navPill offMob bounce" type="button" aria-expanded="false" aria-controls="shopMenu">
+          <span class="elBounce">Shop</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <button id="learnMenuBtn" class="navPill offMob bounce" type="button" aria-expanded="false" aria-controls="learnMenu">
+          <span class="elBounce">Learn</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <a class="navPill offMob bounce" href="#subscribeSection">
+          <span class="elBounce">Subscription</span>
+        </a>
+        <button id="accountBtn" class="navCircle" type="button" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8.5" r="3.8" />
+            <path d="M4.5 19.5c1.8-3.8 4.4-5.4 7.5-5.4s5.7 1.6 7.5 5.4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="cartOpenBtn" class="navCircle" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2.2l2.1 10.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="10" cy="19.5" r="1.4" />
+            <circle cx="17.5" cy="19.5" r="1.4" />
+          </svg>
+          <span class="pastille" data-count="0">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="navCircle openMenuBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 9h16M4 15h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mega-Menu Overlays -->
+    <div id="shopOverlay" class="megaOverlay megaOverlay--shop"></div>
+    <div id="learnOverlay" class="megaOverlay megaOverlay--learn"></div>
+
+    <!-- Shop Mega-Menu (#ffd372 overlay) -->
+    <div id="shopMenu" class="sousMenu" role="dialog" aria-label="Shop menu">
+      <div id="shopMenuGrid" class="shopMenuGrid"></div>
+      <div class="shopMenuFoot">
+        <span class="h6">5 core flavors + 12-can Variety Pack</span>
+        <button class="btnOmbre btnOmbre--sm" type="button" data-stub="Full Collection page is next in our page-by-page build!">
+          <span>All our products</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Learn Mega-Menu (#88c1f8 overlay) -->
+    <div id="learnMenu" class="sousMenu" role="dialog" aria-label="Learn menu">
+      <div id="learnMenuGrid" class="learnMenuGrid"></div>
+    </div>
+
+    <!-- Mobile Drawer (<=900px) -->
+    <aside id="mobileMenu" class="menuMobile" aria-label="Mobile menu">
+      <div class="menuMobile__top">
+        <img src="./assets/brand/monster-logo-full.png" alt="Monster Energy" style="width:98px;" />
+        <button id="mobileCloseBtn" class="closeCircle" type="button" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="menuMobile__links">
+        <a href="#productsSection" data-mobile-close>Shop <span>→</span></a>
+        <a href="#subscribeSection" data-mobile-close>Subscription <span>→</span></a>
+        <a href="#aboutSection" data-mobile-close>Ingredients <span>→</span></a>
+        <a href="#socialSection" data-mobile-close>Community <span>→</span></a>
+      </div>
+      <div id="mobileFlavors" class="menuMobile__flavors"></div>
+    </aside>
+
+    <!-- Pink Backdrop shared by Cart Drawer & Credits Modal -->
+    <div id="pinkBackdrop" class="pinkBackdrop"></div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <aside id="cartDrawer" class="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cartDrawer__head">
+        <span class="cartDrawer__title">Cart</span>
+        <button id="cartCloseBtn" class="closeCircle" type="button" aria-label="Close cart">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div id="cartItems" class="cartDrawer__items"></div>
+      <div id="cartFoot" class="cartDrawer__foot" style="display:none;">
+        <div class="cartSubtotalRow">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <p class="cartNote">Taxes and shipping costs<br />calculated at checkout</p>
+        <button id="cartPayBtn" class="btnOmbre cartPayBtn" type="button">
+          <span>Payment</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Credits Modal (Bottom-Right White Card on #f6b1cf backdrop) -->
+    <div id="creditsModal" class="creditsModal" role="dialog" aria-modal="true" aria-label="Credits">
+      <div class="creditsModal__head">
+        <span class="creditsModal__title">Credits</span>
+        <button id="creditsCloseBtn" class="closeCircle" style="width:40px;height:40px;" type="button" aria-label="Close credits">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="creditsList">
+        <div class="creditsRow">
+          <span>Design &amp; Dev</span>
+          <strong>Firstpage Studio</strong>
+        </div>
+        <div class="creditsRow">
+          <span>Portfolio</span>
+          <a href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer">firstpage-studio.pages.dev</a>
+        </div>
+        <div class="creditsRow">
+          <span>Contact</span>
+          <a href="mailto:samalarohith01@gmail.com">samalarohith01@gmail.com</a>
+        </div>
+        <div class="creditsRow">
+          <span>3D Base Mesh</span>
+          <span>ForevereQ (Sketchfab, CC-BY-4.0)</span>
+        </div>
+        <div class="creditsRow">
+          <span>Typography</span>
+          <span>Satoshi (Fontshare)</span>
+        </div>
+      </div>
+      <p class="creditsDisclaimer">
+        Unofficial concept redesign built strictly for portfolio purposes — not affiliated with or endorsed by Monster Beverage Corporation.
+      </p>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- SECTION 1: 5-Flavor Interactive 3D Hero -->
+      <section id="homeHero" class="c-HomeHero">
+        <div class="heroStage">
+          <div id="heroWatermark" class="heroWatermark" aria-hidden="true">ORIGINAL<br />GREEN</div>
+
+          <div class="heroStickers" aria-hidden="true">
+            <div class="heroSticker heroSticker--tl"><img src="./assets/stickers/og-monster/1.png" alt="" /></div>
+            <div class="heroSticker heroSticker--tr"><img src="./assets/stickers/og-monster/2.png" alt="" /></div>
+            <div class="heroSticker heroSticker--bl"><img src="./assets/stickers/og-monster/3.png" alt="" /></div>
+            <div class="heroSticker heroSticker--br"><img src="./assets/stickers/og-monster/4.png" alt="" /></div>
+          </div>
+
+          <div class="heroCanWrap">
+            <canvas id="heroCanCanvas" aria-label="Interactive 3D Monster Energy can — drag to rotate"></canvas>
+          </div>
+
+          <div class="heroDragHint">Drag can to spin 360°</div>
+
+          <div id="heroDots" class="heroDots" aria-label="Flavor selector"></div>
+
+          <div class="heroControls">
+            <button id="heroPrev" class="heroArrow" type="button" aria-label="Previous flavor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button id="heroCta" class="btnOmbre heroCta" type="button" data-quick-add="og-monster" style="--btn-bg:#95d600;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+              <span id="heroCtaLabel">OG Monster — $29.99</span>
+            </button>
+            <button id="heroNext" class="heroArrow" type="button" aria-label="Next flavor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rising Cream Arch + 4 Tilted Benefit Cards + Curved Marquee -->
+        <div id="aboutSection" class="heroArchSection">
+          <svg class="heroArchSvg" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,90 Q720,-42 1440,90 L1440,90 L0,90 Z" fill="#fef7e6" />
+          </svg>
+
+          <div class="heroIntroHeading">
+            <h1 class="h2">Monster? Energy?<br />What are we talking about?</h1>
+            <p class="heroIntroParen">(150–200 mg of real talk, zero fluff)</p>
+          </div>
+
+          <div class="benefitGrid">
+            <article class="dataCard">
+              <div class="dataCard__head">150–200 mg Caffeine</div>
+              <div class="dataCard__body">
+                <p class="dataCard__copy">Enough kick for dawn shoots, long rides, and 2 AM renders.</p>
+                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M46 10L20 44h18l-6 26 28-36H42l4-24Z" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="dataCard">
+              <div class="dataCard__head">Taurine + Ginseng</div>
+              <div class="dataCard__body">
+                <p class="dataCard__copy">The classic combo that turned a tall 16 oz can into an icon.</p>
+                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="currentColor">
+                  <path d="M40 12c10 0 14 10 14 14s10-4 14 6-4 14-4 14 10 4 6 14-14 4-14 4-4 10-14 10-10-10-10-10-10 6-14-4 4-14 4-14-10-4-6-14 14-6 14-6 4-14 14-14Zm0 20a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z" fill-rule="evenodd" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="dataCard">
+              <div class="dataCard__head">B-Group Vitamins</div>
+              <div class="dataCard__body">
+                <p class="dataCard__copy">B2, B3, B5, B6 &amp; B12 stacked inside every cold sip. Not bad.</p>
+                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="currentColor">
+                  <circle cx="40" cy="14" r="7" />
+                  <circle cx="58.4" cy="21.6" r="7" />
+                  <circle cx="66" cy="40" r="7" />
+                  <circle cx="58.4" cy="58.4" r="7" />
+                  <circle cx="40" cy="66" r="7" />
+                  <circle cx="21.6" cy="58.4" r="7" />
+                  <circle cx="14" cy="40" r="7" />
+                  <circle cx="21.6" cy="21.6" r="7" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="dataCard">
+              <div class="dataCard__head">Ice-Cold Energy</div>
+              <div class="dataCard__body">
+                <p class="dataCard__copy">Best cracked straight from the fridge. Shake gently if it’s Java.</p>
+                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+                  <path d="M12 52C24 22 56 22 68 52" />
+                </svg>
+              </div>
+            </article>
+          </div>
+
+          <div class="curvedMarqueeWrap">
+            <svg class="curvedMarqueeSvg" viewBox="0 0 1440 240" aria-hidden="true">
+              <defs>
+                <path id="marqueeArch" d="M -60 218 Q 720 12 1500 218" fill="none" />
+              </defs>
+              <circle cx="240" cy="86" r="9" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <circle cx="1190" cy="76" r="12" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <circle cx="710" cy="36" r="6" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <text>
+                <textPath id="curvedTextPath" href="#marqueeArch" startOffset="50%" text-anchor="middle">
+                  UNLEASH TH<tspan fill="#ffd372">E</tspan> <tspan fill="#88c1f8">B</tspan><tspan fill="#f6b1cf">E</tspan><tspan fill="#95d600">A</tspan><tspan fill="#f28382">S</tspan><tspan fill="#2b3d73">T</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 50/50 Full-Bleed Hairline Lifestyle Duo -->
+      <section class="c-imagesDuo" aria-label="Lifestyle photography">
+        <div class="duoCell">
+          <img src="./assets/lifestyle/duo/duo-1.jpg" alt="Crushed ice, lime slices, and a chilled dark aluminum can rim in sunlight" loading="lazy" />
+        </div>
+        <div class="duoCell">
+          <img src="./assets/lifestyle/duo/duo-2.jpg" alt="Hands reaching for an iced coffee beside a skateboard on sunlit concrete steps" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- SECTION 3: Oversized Cropped FLAVORS Word Band -->
+      <section class="c-wordParagraph">
+        <div class="flavorsCropWord" aria-hidden="true">FLAVORS</div>
+        <div class="flavorsLeadRow">
+          <p class="petitTexte" style="margin:0;">
+            Bold, frosted, floral, roasted, fizzy — five worlds sealed in cold 16 oz aluminum.
+          </p>
+          <div class="flavorsSparkles" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" stroke="#0e0e0e" stroke-width="1.3"><path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" /></svg>
+            <svg viewBox="0 0 36 36" fill="none" stroke="#0e0e0e" stroke-width="1.3"><path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" /></svg>
+            <svg viewBox="0 0 36 36" fill="none" stroke="#0e0e0e" stroke-width="1.3"><path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" /></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: 3-Column Bordered Product Carousel -->
+      <section id="productsSection" class="c-productsSlider" aria-label="Recommended products">
+        <div class="sliderTopBar">
+          <button class="sliderAllBtn" type="button" data-stub="Shop Collection page is next in our build!">See all our products</button>
+          <h2 class="sliderHeading" style="margin:0;">Recommended products</h2>
+          <div></div>
+        </div>
+        <div class="sliderViewportWrap">
+          <button id="sliderPrev" class="sliderArrow sliderArrow--prev" type="button" aria-label="Scroll products left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div id="productsTrack" class="sliderTrack"></div>
+          <button id="sliderNext" class="sliderArrow sliderArrow--next" type="button" aria-label="Scroll products right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Scattered Multi-Color Subscribe Callout -->
+      <section id="subscribeSection" class="c-newsletterSubscribe" aria-label="Subscription offer">
+        <div class="subHeadline" aria-hidden="false">
+          <span class="subLine1">YOU’D CRACK</span>
+          <span class="subLine2">
+            ON<span style="color:#f15b40;">E</span> <span style="color:#88c1f8;">E</span><span style="color:#f6b1cf;">V</span><span style="color:#95d600;">E</span><span style="color:#e72f63;">R</span><span style="color:#2b3d73;">Y</span>
+            <span class="subFloatE">DAY</span>
+          </span>
+        </div>
+
+        <div class="subStickerBadge">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <pattern id="halftonePink" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="1.4" fill="#d62865" opacity="0.28" />
+              </pattern>
+            </defs>
+            <g transform="translate(6,8)">
+              <path d="M100 16c24 0 38 18 38 36 18-6 42 8 42 32 0 18-10 30-22 36 10 16 2 42-22 46-12 2-24-2-36-10-12 8-24 12-36 10-24-4-32-30-22-46-12-6-22-18-22-36 0-24 24-38 42-32 0-18 14-36 38-36Z" fill="#2b3d73" />
+            </g>
+            <path d="M100 16c24 0 38 18 38 36 18-6 42 8 42 32 0 18-10 30-22 36 10 16 2 42-22 46-12 2-24-2-36-10-12 8-24 12-36 10-24-4-32-30-22-46-12-6-22-18-22-36 0-24 24-38 42-32 0-18 14-36 38-36Z" fill="#f6b1cf" stroke="#2b3d73" stroke-width="2" />
+            <path d="M36 118c26 32 102 32 128 0-8 32-34 52-64 46-30 6-56-14-64-46Z" fill="url(#halftonePink)" />
+          </svg>
+          <span>COLD CASES<br />ON REPEAT</span>
+        </div>
+
+        <p class="subBodyCopy">Sign up for automatic delivery* and save 10% on every case.</p>
+        <button class="btnOmbre subBtn" type="button" data-stub="Subscription configurator page is coming next!">
+          <span>Subscribe</span>
+        </button>
+        <p class="subFootnote">* We don’t deliver to orbit yet, but give us a minute…</p>
+
+        <!-- Whimsical Rocket Illustration (matches yebramate bottom-left motif) -->
+        <svg class="subRocket" viewBox="0 0 280 260" fill="none" aria-hidden="true">
+          <path d="M22 246C50 202 88 214 114 166" stroke="#f6b1cf" stroke-width="46" stroke-linecap="round" />
+          <path d="M16 238C56 186 92 200 120 154" stroke="#ffd372" stroke-width="22" stroke-linecap="round" />
+          <path d="M38 250C66 212 96 218 122 174" stroke="#e72f63" stroke-width="14" stroke-linecap="round" />
+          <g transform="translate(150,118) rotate(-42)">
+            <path d="M-24 38L-46 66L-18 56Z" fill="#ffd372" stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" />
+            <path d="M24 38L46 66L18 56Z" fill="#ffd372" stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round" />
+            <path d="M0 -72C26 -42 32 0 28 46H-28C-32 0 -26 -42 0 -72Z" fill="#2b3d73" stroke="#0e0e0e" stroke-width="3" />
+            <circle cx="0" cy="-14" r="16" fill="#fef7e6" stroke="#0e0e0e" stroke-width="3" />
+            <path d="M-11 -16c6-5 10 3 16-2s5 6 7 2" stroke="#88c1f8" stroke-width="4" stroke-linecap="round" />
+            <path d="M-16 14v18" stroke="#fef7e6" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </svg>
+      </section>
+
+      <!-- SECTION 6: Golden Yellow Wave Instagram Push -->
+      <section id="socialSection" class="c-instagramPush" aria-label="Community feed">
+        <svg class="igWaveSvg" viewBox="0 0 1440 92" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L1440,0 L1440,26 Q720,132 0,26 Z" fill="#fef7e6" />
+        </svg>
+
+        <div class="igCenter">
+          <p class="igHandle">@MONSTERENERGY</p>
+          <h2 class="h2">For a dose of<br />energy in your feed.</h2>
+          <a class="btnOmbre btnOmbre--circle igBtn" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Visit Firstpage Studio">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="igMobileGrid">
+          <div class="igPhoto igPhoto--1">
+            <img src="./assets/lifestyle/instagram/ig-1.jpg" alt="Frosted white can on a sunlit pastel-tiled windowsill" loading="lazy" />
+          </div>
+          <div class="igPhoto igPhoto--2">
+            <img src="./assets/lifestyle/instagram/ig-2.jpg" alt="Three matte beverage cans on concrete steps beside a canvas tote" loading="lazy" />
+          </div>
+          <div class="igPhoto igPhoto--3">
+            <img src="./assets/lifestyle/instagram/ig-3.jpg" alt="Creative desk flatlay with sketchbook, headphones, pastel swatches, and iced drink" loading="lazy" />
+          </div>
+          <div class="igPhoto igPhoto--4">
+            <img src="./assets/lifestyle/instagram/ig-4.jpg" alt="Hands opening a cold ruby-pink can pull-tab with golden mist" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 7: Clean Editorial Footer (Option A) -->
+    <footer class="siteFooter">
+      <div class="footerTop">
+        <div class="socialCluster">
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v4h3v8h4v-8h3l1-4h-4V6.8c0-.5.4-.8.9-.8H15V3Z" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="9" width="3.5" height="11" /><circle cx="5.25" cy="5.25" r="1.8" /><path d="M11 9v11m0-6.5c0-2.5 1.8-4.5 4.2-4.5 2.4 0 3.8 1.6 3.8 4.5V20" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></span>
+          </a>
+        </div>
+        <button id="backToTopBtn" class="btnOmbre btnOmbre--sm" type="button" style="--btn-bg:#ffffff;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+          <span>Back to top ↑</span>
+        </button>
+      </div>
+
+      <div class="footerCenterpiece">
+        <img class="footerSticker footerSticker--1" src="./assets/stickers/og-monster/1.png" alt="" aria-hidden="true" loading="lazy" />
+        <div class="footerGiantWord" aria-hidden="true">UNLEASH</div>
+        <img class="footerSticker footerSticker--2" src="./assets/stickers/white-monster/2.png" alt="" aria-hidden="true" loading="lazy" />
+        <img class="footerSticker footerSticker--3" src="./assets/stickers/ultra-rosa/1.png" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+
+      <div class="footerBottom">
+        <span>2026 © Monster Energy — Unofficial Concept Redesign by Firstpage Studio</span>
+        <div class="footerLegal">
+          <a href="#" data-stub="Portfolio concept — no real terms of sale.">Terms of use</a>
+          <a href="#" data-stub="Portfolio concept — no real orders or refunds.">Refund policy</a>
+          <button id="creditsOpenBtn" type="button">Credits</button>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/home.js"></script>
+  </body>
+</html>

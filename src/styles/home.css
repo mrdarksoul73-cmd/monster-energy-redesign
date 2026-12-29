@@ -1,0 +1,899 @@
+/* Homepage Sections — Yebramate Architecture adapted for Monster Energy */
+
+/* ============================================================================
+   Preloader (#intro)
+   ============================================================================ */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: var(--bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.55s ease;
+}
+#intro.off {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.introStack {
+  position: relative;
+  text-align: center;
+  color: var(--ink);
+  text-transform: uppercase;
+  font-weight: 300;
+  user-select: none;
+}
+.introRow {
+  font-size: clamp(54px, 14vw, 220px);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16em;
+}
+.introRow--mid {
+  gap: clamp(12px, 3vw, 44px);
+}
+.introSide {
+  font-size: clamp(12px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.introLetter {
+  display: inline-block;
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.introSpark {
+  position: absolute;
+  width: clamp(20px, 2.5vw, 38px);
+  height: auto;
+  color: var(--ink);
+  animation: sparkTwinkle 1.4s ease-in-out infinite alternate;
+}
+.introSpark--1 { top: -8%; left: 10%; animation-delay: 0s; }
+.introSpark--2 { top: 14%; right: 8%; width: 26px; animation-delay: 0.35s; }
+.introSpark--3 { bottom: 6%; left: 18%; width: 28px; animation-delay: 0.6s; }
+.introSpark--4 { bottom: -10%; right: 14%; animation-delay: 0.2s; }
+
+@keyframes sparkTwinkle {
+  from { transform: scale(0.78) rotate(0deg); opacity: 0.65; }
+  to   { transform: scale(1.15) rotate(12deg); opacity: 1; }
+}
+
+/* ============================================================================
+   Section 1: .c-HomeHero (Pinned 3D Slider + Cream Arch + 4 Benefit Cards)
+   ============================================================================ */
+.c-HomeHero {
+  position: relative;
+  width: 100%;
+  background: var(--og-bg);
+  transition: background-color 0.55s cubic-bezier(0.22, 0.85, 0.28, 1);
+}
+
+.heroStage {
+  position: relative;
+  height: 100vh;
+  min-height: 660px;
+  max-height: 1050px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle giant watermark label behind the 3D can */
+.heroWatermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  font-weight: 300;
+  font-size: clamp(90px, 19vw, 310px);
+  line-height: 0.86;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  text-align: center;
+  opacity: 0.09;
+  color: var(--hero-wm, #ffffff);
+  transition: opacity 0.3s ease, color 0.5s ease;
+  padding: 0 4vw;
+}
+
+/* Floating Risograph Sticker Layer */
+.heroStickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.heroSticker {
+  position: absolute;
+  width: clamp(110px, 15.5vw, 255px);
+  height: auto;
+  will-change: transform, opacity;
+  transition: opacity 0.38s ease, transform 0.6s cubic-bezier(0.22, 1, 0.32, 1);
+}
+
+.heroSticker--tl { top: 17%; left: 7%;  --rot: -10deg; }
+.heroSticker--tr { top: 18%; right: 7%; --rot:  11deg; }
+.heroSticker--bl { bottom: 15%; left: 10%; --rot: 8deg; }
+.heroSticker--br { bottom: 14%; right: 9%; --rot: -9deg; }
+
+.heroSticker.is-leaving {
+  opacity: 0;
+  transform: scale(0.76) rotate(var(--rot));
+}
+
+.heroSticker img {
+  width: 100%;
+  height: auto;
+  filter: none;
+  animation: stickerFloat 5.2s ease-in-out infinite alternate;
+}
+.heroSticker--tr img { animation-delay: -1.3s; animation-duration: 5.8s; }
+.heroSticker--bl img { animation-delay: -2.6s; animation-duration: 4.9s; }
+.heroSticker--br img { animation-delay: -3.7s; animation-duration: 6.1s; }
+
+@keyframes stickerFloat {
+  from { transform: translateY(-10px) rotate(calc(var(--rot) - 2.5deg)); }
+  to   { transform: translateY(10px) rotate(calc(var(--rot) + 2.5deg)); }
+}
+
+/* Three.js WebGL Can Canvas */
+.heroCanWrap {
+  position: relative;
+  z-index: 5;
+  width: min(540px, 76vw);
+  height: 66vh;
+  max-height: 650px;
+  margin-top: -54px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.heroCanWrap:active {
+  cursor: grabbing;
+}
+#heroCanCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle drag cue */
+.heroDragHint {
+  position: absolute;
+  bottom: 168px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--hero-ink, #fef7e6);
+  opacity: 0.62;
+  pointer-events: none;
+  transition: color 0.4s ease, opacity 0.3s ease;
+}
+
+/* Bottom Flavor Slider Controls (Arrow • CTA Pill • Arrow) */
+.heroControls {
+  position: absolute;
+  bottom: 94px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.heroArrow {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(14, 14, 14, 0.14);
+  background: var(--surface-white);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.heroArrow:hover {
+  border-color: var(--ink);
+  transform: scale(1.06);
+}
+.heroArrow:active {
+  transform: scale(0.95);
+}
+.heroArrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.heroCta {
+  min-width: 218px;
+}
+
+/* Flavor Dots Indicator */
+.heroDots {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.heroDot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hero-ink, #fef7e6);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+.heroDot.is-active {
+  background: var(--hero-ink, #fef7e6);
+  opacity: 1;
+  transform: scale(1.28);
+}
+
+/* Rising Warm Cream Arch Section (Part 2 & 3) */
+.heroArchSection {
+  position: relative;
+  z-index: 10;
+  background: var(--bg-cream);
+  padding: 130px var(--gutter) 96px;
+  margin-top: -1px;
+}
+
+.heroArchSvg {
+  position: absolute;
+  top: -62px;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  display: block;
+  pointer-events: none;
+}
+
+.heroIntroHeading {
+  text-align: center;
+  max-width: 1240px;
+  margin: 0 auto 74px;
+}
+.heroIntroHeading .h2 {
+  font-weight: 300;
+  line-height: 0.98;
+}
+.heroIntroParen {
+  margin: 18px 0 0;
+  font-size: clamp(16px, 1.3vw, 22px);
+  color: var(--ink-60);
+}
+
+/* 4 Tilted Benefit Cards (.data) */
+.benefitGrid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 34px);
+  align-items: start;
+}
+
+.dataCard {
+  background: var(--surface-white);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  min-height: 310px;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.dataCard:nth-child(1) { --tilt: -5deg; margin-top: 26px; }
+.dataCard:nth-child(2) { --tilt:  3.5deg; margin-top: 0; }
+.dataCard:nth-child(3) { --tilt: -3deg; margin-top: 32px; }
+.dataCard:nth-child(4) { --tilt:  5.5deg; margin-top: 10px; }
+
+.dataCard:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.02);
+}
+
+.dataCard__head {
+  background: var(--accent-monster-dark);
+  color: var(--surface-white);
+  padding: 15px 14px;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dataCard__body {
+  flex: 1;
+  padding: 20px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dataCard__copy {
+  font-size: 15px;
+  line-height: 1.38;
+  color: var(--ink);
+  margin: 0;
+}
+
+.dataCard__icon {
+  width: 68px;
+  height: 68px;
+  color: var(--accent-forest);
+}
+
+/* Curved <textPath> SVG Marquee */
+.curvedMarqueeWrap {
+  position: relative;
+  margin-top: 84px;
+  padding: 10px 0 36px;
+  overflow: hidden;
+  background: var(--bg-cream);
+}
+.curvedMarqueeSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.curvedMarqueeSvg text {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 132px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   Section 2: .c-imagesDuo (Full-Bleed 50/50 Hairline Split)
+   ============================================================================ */
+.c-imagesDuo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+  background: var(--bg-cream);
+}
+.duoCell {
+  position: relative;
+  aspect-ratio: 1.05;
+  overflow: hidden;
+}
+.duoCell:first-child {
+  border-right: var(--border-ink);
+}
+.duoCell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+.duoCell:hover img {
+  transform: scale(1.04);
+}
+
+/* ============================================================================
+   Section 3: .c-wordParagraph ("FLAVORS")
+   ============================================================================ */
+.c-wordParagraph {
+  position: relative;
+  background: var(--bg-cream);
+  padding: 0 var(--gutter) 54px;
+  overflow: hidden;
+}
+.flavorsCropWord {
+  margin: -0.18em calc(-1 * var(--gutter)) 24px;
+  font-weight: 300;
+  font-size: clamp(84px, 21.8vw, 415px);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+.flavorsLeadRow {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.flavorsSparkles {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(26px, 5vw, 90px);
+  padding-right: 4vw;
+}
+.flavorsSparkles svg:nth-child(1) { width: 32px; transform: translateY(-16px); }
+.flavorsSparkles svg:nth-child(2) { width: 22px; transform: translateY(18px); }
+.flavorsSparkles svg:nth-child(3) { width: 42px; transform: translateY(-6px); }
+
+/* ============================================================================
+   Section 4: .c-productsSlider (3-Column Bordered Carousel)
+   ============================================================================ */
+.c-productsSlider {
+  position: relative;
+  background: var(--bg-cream);
+  padding: 18px 0 64px;
+}
+
+.sliderTopBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--gutter) 26px;
+  gap: 16px;
+}
+.sliderAllBtn {
+  justify-self: start;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--surface-white);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.sliderAllBtn:hover {
+  opacity: 0.86;
+  transform: translateY(-2px);
+}
+.sliderHeading {
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 400;
+  text-align: center;
+}
+
+.sliderViewportWrap {
+  position: relative;
+}
+.sliderTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+}
+.sliderTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.prodCard {
+  flex: 0 0 calc(100% / 3);
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 34px 20px 26px;
+  min-height: 540px;
+  border-right: var(--border-ink);
+  overflow: hidden;
+  text-align: center;
+}
+.prodCard:last-child {
+  border-right: 0;
+}
+
+.prodCard__title {
+  color: var(--card-ink, var(--ink));
+  max-width: 260px;
+  position: relative;
+  z-index: 2;
+}
+.prodCard__imgWrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 18px 0;
+}
+.prodCard__imgWrap img {
+  max-height: 340px;
+  width: auto;
+  max-width: 90%;
+  object-fit: contain;
+  transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.prodCard:hover .prodCard__imgWrap img {
+  transform: translateY(-10px) rotate(-3deg) scale(1.04);
+}
+
+.prodCard__actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.92;
+  transform: translateY(4px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+.prodCard:hover .prodCard__actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.prodCard__discover {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-white);
+  border: var(--border-ink);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.prodCard__discover:hover {
+  background: var(--ink);
+  color: var(--surface-white);
+}
+
+.sliderArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--surface-white);
+  border: var(--border-ink);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.sliderArrow:hover {
+  background: var(--ink);
+  color: var(--surface-white);
+}
+.sliderArrow--prev { left: 22px; }
+.sliderArrow--next { right: 22px; }
+.sliderArrow svg { width: 20px; height: 20px; }
+
+/* ============================================================================
+   Section 5: .c-newsletterSubscribe (Scattered Multi-Color + Sticker + Rocket)
+   ============================================================================ */
+.c-newsletterSubscribe {
+  position: relative;
+  background: var(--bg-cream);
+  padding: 136px var(--gutter) 140px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.subHeadline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: clamp(44px, 9.2vw, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.subLine1 {
+  display: block;
+  transform: rotate(-8deg) translateX(-4%);
+}
+.subLine2 {
+  display: block;
+  transform: rotate(-7deg) translateX(6%);
+  margin-top: 0.1em;
+}
+.subFloatE {
+  display: inline-block;
+  color: var(--accent-coral);
+  transform: rotate(14deg) translate(-18%, 22%);
+  font-size: 0.85em;
+}
+
+/* Puffy 5-Petal Cloud/Flower Sticker Badge */
+.subStickerBadge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(148px, 14vw, 198px);
+  height: clamp(148px, 14vw, 198px);
+  margin: -38px auto 18px;
+  transform: rotate(10deg);
+}
+.subStickerBadge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.subStickerBadge span {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(12px, 1.05vw, 16px);
+  font-weight: 500;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: var(--ink);
+  transform: rotate(-4deg);
+}
+
+.subBodyCopy {
+  font-size: clamp(18px, 1.65vw, 26px);
+  max-width: 460px;
+  margin: 10px auto 28px;
+  line-height: 1.3;
+}
+.subBtn {
+  --btn-bg: var(--accent-coral);
+  --btn-ink: var(--surface-white);
+  --btn-shadow: var(--chrome-navy);
+  min-width: 220px;
+}
+.subFootnote {
+  font-size: 14px;
+  color: var(--ink-60);
+  margin: 26px auto 0;
+}
+
+.subRocket {
+  position: absolute;
+  left: -10px;
+  bottom: 24px;
+  width: clamp(170px, 20vw, 310px);
+  height: auto;
+  pointer-events: none;
+  animation: rocketHover 4.5s ease-in-out infinite alternate;
+}
+@keyframes rocketHover {
+  from { transform: translate(0, 6px) rotate(-2deg); }
+  to   { transform: translate(12px, -14px) rotate(3deg); }
+}
+
+/* ============================================================================
+   Section 6: .c-instagramPush (Golden Yellow Convex Wave + 4 Orbiting Photos)
+   ============================================================================ */
+.c-instagramPush {
+  position: relative;
+  background: var(--accent-yellow);
+  padding: 150px var(--gutter) 160px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.igWaveSvg {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 92px;
+  display: block;
+  pointer-events: none;
+}
+
+.igCenter {
+  position: relative;
+  z-index: 4;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+.igHandle {
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+.igCenter .h2 {
+  margin: 0 0 32px;
+}
+.igBtn {
+  --btn-bg: var(--accent-coral);
+  --btn-ink: var(--surface-white);
+  --btn-shadow: var(--chrome-navy);
+}
+.igBtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.igPhoto {
+  position: absolute;
+  z-index: 2;
+  width: clamp(150px, 17vw, 250px);
+  aspect-ratio: 1.12;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  border: var(--border-ink);
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.igPhoto:hover {
+  z-index: 5;
+  transform: rotate(0deg) scale(1.06) !important;
+}
+.igPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.igPhoto--1 { top: 14%;    left: 6%;  transform: rotate(6deg); }
+.igPhoto--2 { top: 12%;    right: 6%; transform: rotate(-7deg); }
+.igPhoto--3 { bottom: 10%; left: 10%; transform: rotate(-6deg); }
+.igPhoto--4 { bottom: 9%;  right: 9%; transform: rotate(8deg); }
+
+/* ============================================================================
+   Responsive Adjustments
+   ============================================================================ */
+@media (max-width: 1024px) {
+  .benefitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dataCard:nth-child(n) {
+    margin-top: 0;
+  }
+  .prodCard {
+    flex: 0 0 50%;
+  }
+  .igPhoto {
+    width: 170px;
+  }
+}
+
+@media (max-width: 767px) {
+  .c-imagesDuo {
+    grid-template-columns: 1fr;
+  }
+  .duoCell:first-child {
+    border-right: 0;
+    border-bottom: var(--border-ink);
+  }
+  .flavorsLeadRow {
+    grid-template-columns: 1fr;
+  }
+  .flavorsSparkles {
+    justify-content: flex-start;
+  }
+  .sliderTopBar {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .sliderHeading {
+    text-align: left;
+  }
+  .prodCard {
+    flex: 0 0 86%;
+    min-height: 450px;
+  }
+  .subRocket {
+    width: 130px;
+    bottom: 8px;
+    left: -18px;
+    opacity: 0.9;
+  }
+  .igPhoto {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100%;
+    margin: 0;
+  }
+  .igMobileGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .c-instagramPush {
+    padding: 110px var(--gutter) 72px;
+  }
+  .igCenter {
+    padding: 16px 0 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroStage {
+    height: 100svh;
+    min-height: 580px;
+  }
+  .heroCanWrap {
+    width: 86vw;
+    height: 55svh;
+    margin-top: -58px;
+  }
+  .heroSticker {
+    width: 96px;
+  }
+  .heroSticker--tl { top: 15%; left: 3%; }
+  .heroSticker--tr { top: 16%; right: 3%; }
+  .heroSticker--bl { bottom: 25%; left: 2%; }
+  .heroSticker--br { bottom: 25%; right: 2%; }
+  .heroControls {
+    width: calc(100% - 40px);
+    justify-content: space-between;
+    bottom: 84px;
+    gap: 10px;
+  }
+  .heroCta {
+    min-width: 0;
+    flex: 1;
+  }
+  .heroDots {
+    display: none;
+  }
+  .heroDragHint {
+    bottom: 154px;
+    font-size: 10px;
+  }
+  .benefitGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dataCard:nth-child(n) {
+    --tilt: 0deg;
+    min-height: auto;
+  }
+  .heroArchSection {
+    padding: 82px var(--gutter) 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSticker img,
+  .subRocket,
+  .introSpark {
+    animation: none;
+  }
+}

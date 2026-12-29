@@ -1,0 +1,322 @@
+/* Local Satoshi Webfonts (Fontshare — Free) */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-300.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Core Yebramate Neutrals */
+  --bg-cream: #fef7e6;
+  --ink: #0e0e0e;
+  --ink-soft: #1f1f1f;
+  --ink-muted: #a09d9a;
+  --ink-60: rgba(14, 14, 14, 0.6);
+  --ink-20: rgba(14, 14, 14, 0.2);
+  --surface-white: #ffffff;
+  --surface-off: #f1f1f1;
+  --chrome-navy: #2b3d73;
+  --accent-yellow: #ffd372;
+  --accent-coral: #f15b40;
+  --accent-blue: #88c1f8;
+  --accent-pink: #f6b1cf;
+  --accent-sage: #acd084;
+  --accent-forest: #195e1c;
+  --accent-monster-dark: #142817;
+  --accent-acid: #95d600;
+
+  /* 5-Flavor + Variety Palette */
+  --og-bg: #181c18;
+  --og-accent: #95d600;
+  --white-bg: #dce6ed;
+  --white-accent: #1f2428;
+  --rosa-bg: #f6b1cf;
+  --rosa-accent: #d62865;
+  --java-bg: #dfc29e;
+  --java-accent: #3c2216;
+  --red-bg: #f28382;
+  --red-accent: #b3122c;
+  --variety-bg: #ffd372;
+  --variety-accent: #0e0e0e;
+
+  /* Overlays */
+  --overlay-shop: rgba(255, 211, 114, 0.92);
+  --overlay-learn: rgba(136, 193, 248, 0.92);
+  --overlay-pink: rgba(246, 177, 207, 0.92);
+
+  /* Typography */
+  --font-display: "Satoshi", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Satoshi", "DM Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Fluid 12-col Grid */
+  --wrapper: 94.6vw;
+  --gutter: 2.7vw;
+  --col: calc(var(--wrapper) / 12);
+
+  /* Radii */
+  --radius-pill: 2em;
+  --radius-panel: 25px;
+  --radius-card: 18px;
+  --radius-photo: 20px;
+  --radius-faq: 7px;
+
+  /* Hairlines */
+  --border-ink: 1px solid var(--ink);
+  --border-navy: 1px solid var(--chrome-navy);
+
+  /* Chrome heights */
+  --bandeau-h: 36px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --wrapper: calc(100vw - 40px);
+    --gutter: 20px;
+    --radius-panel: 20px;
+    --bandeau-h: 54px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--accent-yellow);
+  color: var(--ink);
+}
+
+html {
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+}
+
+html.lenis-stopped,
+html.lenis-stopped body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Fluid Type Utilities */
+.grosTitre {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(72px, 20.5vw, 390px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.titre {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(54px, 14.5vw, 280px);
+  line-height: 0.85;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.titre2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(46px, 9.8vw, 190px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-weight: 400;
+  font-size: clamp(32px, 4.9vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.titreProduit {
+  font-weight: 300;
+  font-size: clamp(24px, 2.3vw, 40px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.sousTitre {
+  font-weight: 300;
+  font-size: clamp(18px, 2.6vw, 46px);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.petitTexte {
+  font-weight: 400;
+  font-size: clamp(14px, 1.15vw, 20px);
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.petitTexte2 {
+  font-weight: 400;
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.32;
+}
+
+.h6 {
+  font-weight: 400;
+  font-size: clamp(12px, 0.9vw, 15px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Tactile Hard-Offset Push Pill (.btnOmbre) */
+.btnOmbre {
+  --btn-bg: var(--accent-yellow);
+  --btn-ink: var(--ink);
+  --btn-shadow: var(--chrome-navy);
+  position: relative;
+  display: inline-flex;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: clamp(16px, 1.2vw, 21px);
+  font-weight: 500;
+  line-height: 1;
+  user-select: none;
+}
+
+.btnOmbre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--btn-shadow);
+  transform: translateY(4px);
+  z-index: 0;
+  transition: transform 0.1s ease;
+}
+
+.btnOmbre > span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.78em 2.1em;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-shadow);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  white-space: nowrap;
+  transition: transform 0.1s ease;
+}
+
+.btnOmbre:hover > span,
+.btnOmbre:focus-visible > span {
+  transform: translateY(4px);
+}
+
+.btnOmbre:active > span {
+  transform: translateY(4px);
+}
+
+.btnOmbre:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: var(--radius-pill);
+}
+
+.btnOmbre--circle {
+  width: 56px;
+  height: 56px;
+}
+
+.btnOmbre--circle::after,
+.btnOmbre--circle > span {
+  border-radius: 50%;
+  padding: 0;
+  width: 56px;
+  height: 56px;
+}
+
+.btnOmbre--sm > span {
+  padding: 0.58em 1.35em;
+  font-size: 15px;
+}
+
+/* Bounce Micro-Interaction */
+@keyframes bounceSpe {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.05); }
+  70%  { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+.bounce:hover .elBounce,
+.bounce:focus-visible .elBounce {
+  animation: bounceSpe 0.3s ease;
+}
+
+@media (max-width: 900px) {
+  .offMob {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnOmbre > span,
+  .btnOmbre::after {
+    transition: none;
+  }
+  .bounce:hover .elBounce {
+    animation: none;
+  }
+}
