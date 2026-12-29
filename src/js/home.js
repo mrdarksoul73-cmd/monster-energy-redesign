@@ -47,7 +47,7 @@ function scheduleBackgroundPreload() {
     : (cb) => setTimeout(cb, 320);
 
   // Trickle-load remaining flavor stickers first, then remaining 3D GLBs one-by-one
-  const extraStickers = HERO_FLAVORS.slice(1).flatMap((fl) => fl.stickers);
+  const extraStickers = HERO_FLAVORS.filter((_fl, i) => i !== currentIdx).flatMap((fl) => fl.stickers);
   let sIdx = 0;
   const loadNextSticker = () => {
     if (sIdx >= extraStickers.length) {
@@ -78,7 +78,11 @@ function initViewerDeferred() {
 
 function runPreloader() {
   const intro = document.getElementById('intro');
-  if (!intro) {
+  if (!intro || cameViaCurtain) {
+    if (intro) {
+      intro.classList.add('off');
+      intro.hidden = true;
+    }
     initViewerDeferred().then(() => {
       viewer?.start();
       explodeStickers(HERO_FLAVORS[currentIdx], { isInitial: true });
@@ -138,6 +142,11 @@ function runPreloader() {
 // 3. Hero 5-Flavor Interactive 3D Slider
 // ---------------------------------------------------------------------------
 let currentIdx = 0;
+const requestedFlavor = new URLSearchParams(window.location.search).get('flavor');
+if (requestedFlavor) {
+  const matchIdx = HERO_FLAVORS.findIndex((f) => f.id === requestedFlavor);
+  if (matchIdx >= 0) currentIdx = matchIdx;
+}
 const heroSection = document.getElementById('homeHero');
 const heroWatermark = document.getElementById('heroWatermark');
 const heroCta = document.getElementById('heroCta');
@@ -359,19 +368,17 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') applyFlavor(currentIdx - 1, -1);
 });
 
-// Initialize Slide 1 (OG Monster)
-applyFlavor(0, 1);
+// Initialize starting slide (OG Monster or ?flavor=<id> deep-link from shop.html)
+applyFlavor(currentIdx, 1);
+
+// Check curtain flag before initShell() clears it so internal navigation skips #intro
+let cameViaCurtain = false;
+try { cameViaCurtain = sessionStorage.getItem('monster-curtain-exit') === '1'; } catch {}
 
 // Wire Shell (Mega-Menus, Cart Drawer, Mobile Drawer, Credits)
+// Leave onSelectFlavor unset so clicking any can in the Shop dropdown jumps straight to shop.html?product=<id>
 initShell({
   setLenisLocked,
-  onSelectFlavor: (id) => {
-    const idx = HERO_FLAVORS.findIndex((f) => f.id === id);
-    if (idx >= 0) {
-      applyFlavor(idx, idx >= currentIdx ? 1 : -1);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  },
 });
 
 // ---------------------------------------------------------------------------

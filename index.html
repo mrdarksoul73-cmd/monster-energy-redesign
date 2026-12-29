@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/global.css" />
     <link rel="stylesheet" href="./src/styles/home.css" />
+    <script>try{if(sessionStorage.getItem('monster-curtain-exit')==='1'){document.documentElement.classList.add('curtain-hold');}}catch(e){}</script>
   </head>
   <body class="heroDark">
     <!-- SVG Page Transition Curtain -->
@@ -93,9 +94,9 @@
       <div id="shopMenuGrid" class="shopMenuGrid"></div>
       <div class="shopMenuFoot">
         <span class="h6">5 core flavors + 12-can Variety Pack</span>
-        <button class="btnOmbre btnOmbre--sm" type="button" data-stub="Full Collection page is next in our page-by-page build!">
+        <a class="btnOmbre btnOmbre--sm" href="./shop.html" data-nav-page>
           <span>All our products</span>
-        </button>
+        </a>
       </div>
     </div>
 
@@ -338,7 +339,7 @@
       <!-- SECTION 4: 3-Column Bordered Product Carousel -->
       <section id="productsSection" class="c-productsSlider" aria-label="Recommended products">
         <div class="sliderTopBar">
-          <button class="sliderAllBtn" type="button" data-stub="Shop Collection page is next in our build!">See all our products</button>
+          <a class="sliderAllBtn" href="./shop.html" data-nav-page>See all our products</a>
           <h2 class="sliderHeading" style="margin:0;">Recommended products</h2>
           <div></div>
         </div>

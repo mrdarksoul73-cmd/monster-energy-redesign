@@ -2,6 +2,7 @@ import { PRODUCTS } from './data.js';
 import { addToCart, renderCartUI, onCartChange, setCartQty, removeFromCart, getCart } from './cart.js';
 
 let toastTimer = null;
+const CURTAIN_KEY = 'monster-curtain-exit';
 
 export function showToast(msg) {
   const el = document.getElementById('toast');
@@ -10,6 +11,44 @@ export function showToast(msg) {
   el.classList.add('is-show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+}
+
+export function navigateWithCurtain(href) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const curtain = document.getElementById('transition');
+  if (!curtain || reducedMotion) {
+    window.location.href = href;
+    return;
+  }
+  try { sessionStorage.setItem(CURTAIN_KEY, '1'); } catch {}
+  curtain.classList.remove('is-leaving');
+  void curtain.offsetWidth;
+  curtain.classList.add('is-entering');
+  // Navigate strictly after 0.36s curtainIn finishes covering 100% of viewport
+  setTimeout(() => {
+    window.location.href = href;
+  }, 420);
+}
+
+function playCurtainExitIfNeeded() {
+  let shouldExit = false;
+  try {
+    if (sessionStorage.getItem(CURTAIN_KEY) === '1') {
+      sessionStorage.removeItem(CURTAIN_KEY);
+      shouldExit = true;
+    }
+  } catch {}
+  const curtain = document.getElementById('transition');
+  if (!shouldExit || !curtain) {
+    document.documentElement.classList.remove('curtain-hold');
+    return;
+  }
+  // Keep curtain opaque through first frame, then wipe smoothly off bottom
+  requestAnimationFrame(() => {
+    curtain.classList.add('is-leaving');
+    document.documentElement.classList.remove('curtain-hold');
+    curtain.addEventListener('animationend', () => curtain.classList.remove('is-leaving'), { once: true });
+  });
 }
 
 // Clean temporary inline SVG art for the 4 Learn mega-menu cards (swappable later via menu/)
@@ -87,6 +126,7 @@ const LEARN_CARDS = [
 ];
 
 export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
+  playCurtainExitIfNeeded();
   const shopBtn = document.getElementById('shopMenuBtn');
   const learnBtn = document.getElementById('learnMenuBtn');
   const shopMenu = document.getElementById('shopMenu');
@@ -210,6 +250,18 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
 
   // Global delegated actions (quick-add, menu flavor jump, cart qty, stub links)
   document.addEventListener('click', (e) => {
+    const navLink = e.target.closest('a[data-nav-page]');
+    if (navLink) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const href = navLink.getAttribute('href');
+      if (href && !href.startsWith('#')) {
+        e.preventDefault();
+        // Do NOT close overlays before curtainIn completes — prevents hero flashing underneath
+        navigateWithCurtain(href);
+        return;
+      }
+    }
+
     const qAdd = e.target.closest('[data-quick-add]');
     if (qAdd) {
       const id = qAdd.getAttribute('data-quick-add');
@@ -223,11 +275,12 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
     const mf = e.target.closest('[data-menu-flavor]');
     if (mf) {
       const id = mf.getAttribute('data-menu-flavor');
-      closeAllOverlays();
-      if (id === 'variety-pack') {
-        document.getElementById('productsSection')?.scrollIntoView({ behavior: 'smooth' });
-      } else if (onSelectFlavor) {
+      if (onSelectFlavor) {
+        closeAllOverlays();
         onSelectFlavor(id);
+      } else {
+        // From any other page (including 3D homepage), route straight to that can on shop.html
+        navigateWithCurtain(`./shop.html?product=${encodeURIComponent(id)}`);
       }
       return;
     }
