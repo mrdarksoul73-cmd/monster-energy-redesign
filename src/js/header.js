@@ -87,8 +87,6 @@ const LEARN_CARDS = [
 ];
 
 export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
-  const bandeau = document.getElementById('bandeau');
-  const bandeauClose = document.getElementById('bandeauClose');
   const shopBtn = document.getElementById('shopMenuBtn');
   const learnBtn = document.getElementById('learnMenuBtn');
   const shopMenu = document.getElementById('shopMenu');
@@ -186,11 +184,6 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
     pinkBackdrop?.classList.add('is-open');
     setLenisLocked?.(true);
   }
-
-  bandeauClose?.addEventListener('click', () => {
-    bandeau?.classList.add('is-hidden');
-    document.body.classList.add('bandeau-closed');
-  });
 
   shopBtn?.addEventListener('click', () => toggleMenu('shop'));
   learnBtn?.addEventListener('click', () => toggleMenu('learn'));

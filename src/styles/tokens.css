@@ -79,9 +79,6 @@
   /* Hairlines */
   --border-ink: 1px solid var(--ink);
   --border-navy: 1px solid var(--chrome-navy);
-
-  /* Chrome heights */
-  --bandeau-h: 36px;
 }
 
 @media (max-width: 767px) {
@@ -89,7 +86,6 @@
     --wrapper: calc(100vw - 40px);
     --gutter: 20px;
     --radius-panel: 20px;
-    --bandeau-h: 54px;
   }
 }
 

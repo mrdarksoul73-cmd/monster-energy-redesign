@@ -37,70 +37,11 @@
 }
 
 /* ============================================================================
-   Announcement Bar (.bandeau)
-   ============================================================================ */
-.bandeau {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--bandeau-h);
-  z-index: 60;
-  background: var(--chrome-navy);
-  color: var(--surface-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 44px;
-  font-size: clamp(11px, 0.85vw, 13px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.15;
-  transition: transform 0.3s ease;
-}
-
-.bandeau.is-hidden {
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .bandeau {
-    font-size: 10px;
-    padding: 4px 40px 4px 14px;
-    letter-spacing: 0.04em;
-  }
-}
-
-.bandeau__close {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border: 0;
-  background: transparent;
-  color: var(--surface-white);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: opacity 0.2s ease, background 0.2s ease;
-}
-.bandeau__close:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-/* ============================================================================
    Floating Pill Header (.innerHeader)
    ============================================================================ */
 .siteHeader {
   position: fixed;
-  top: var(--bandeau-h);
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
@@ -110,10 +51,6 @@
   justify-content: space-between;
   pointer-events: none;
   transition: top 0.3s ease;
-}
-
-body.bandeau-closed .siteHeader {
-  top: 0;
 }
 
 .headerLogoWrap {
@@ -278,7 +215,7 @@ body.heroDark:not(.logoNeg):not(.menu-open) .headerLogo {
 
 .sousMenu {
   position: fixed;
-  top: calc(var(--bandeau-h) + 6px);
+  top: 6px;
   left: 6px;
   right: 6px;
   z-index: 48;
@@ -290,9 +227,6 @@ body.heroDark:not(.logoNeg):not(.menu-open) .headerLogo {
   opacity: 0;
   pointer-events: none;
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.24s ease, top 0.3s ease;
-}
-body.bandeau-closed .sousMenu {
-  top: 6px;
 }
 .sousMenu.is-open {
   transform: translateY(0);
@@ -403,7 +337,6 @@ body.bandeau-closed .sousMenu {
 .menuMobile {
   position: fixed;
   inset: 6px;
-  top: calc(var(--bandeau-h) + 6px);
   z-index: 65;
   background: var(--surface-white);
   border: var(--border-ink);
@@ -416,9 +349,6 @@ body.bandeau-closed .sousMenu {
   opacity: 0;
   pointer-events: none;
   transition: transform 0.26s ease, opacity 0.22s ease;
-}
-body.bandeau-closed .menuMobile {
-  top: 6px;
 }
 .menuMobile.is-open {
   transform: translateY(0) scale(1);
