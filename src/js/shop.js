@@ -178,7 +178,7 @@ filterBar?.addEventListener('click', (e) => {
 gridEl?.addEventListener('click', (e) => {
   const infoBtn = e.target.closest('[data-pack-info]');
   if (infoBtn) {
-    showToast('Includes OG, White, Ultra Rosa, Java Mean Bean & Ultra Red — PDP coming next!');
+    showToast('Includes OG, White, Ultra Rosa, Java Mean Bean & Ultra Red.');
   }
 });
 

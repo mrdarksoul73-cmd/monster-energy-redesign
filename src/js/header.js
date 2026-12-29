@@ -56,7 +56,7 @@ const LEARN_CARDS = [
   {
     label: 'Points of sale',
     bg: '#acd084',
-    note: 'Store locator page — coming next!',
+    href: './locations.html',
     svg: `<svg viewBox="0 0 160 160" fill="none">
       <ellipse cx="80" cy="132" rx="44" ry="8" fill="#0e0e0e" opacity="0.22"/>
       <g transform="translate(22,42)">
