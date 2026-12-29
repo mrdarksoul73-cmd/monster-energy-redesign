@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscription — Monster Energy | Firstpage Studio</title>
+    <link rel="icon" type="image/png" href="./assets/brand/monster-claw-icon.png" />
+    <link rel="preload" href="./assets/fonts/Satoshi-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/global.css" />
+    <link rel="stylesheet" href="./src/styles/subscribe.css" />
+    <script>try{if(sessionStorage.getItem('monster-curtain-exit')==='1'){document.documentElement.classList.add('curtain-hold');}}catch(e){}</script>
+  </head>
+  <body class="logoNeg">
+    <!-- SVG Page Transition Curtain -->
+    <div id="transition" aria-hidden="true">
+      <div class="transition__band--a"></div>
+      <div class="transition__band--b"></div>
+    </div>
+
+    <!-- Floating Pill Header -->
+    <header class="siteHeader">
+      <a class="headerLogoWrap" href="./index.html" data-nav-page aria-label="Monster Energy Home">
+        <img class="headerLogo" src="./assets/brand/monster-logo-full.png" alt="Monster Energy" />
+      </a>
+      <nav class="headerNav" aria-label="Primary navigation">
+        <button id="shopMenuBtn" class="navPill offMob bounce" type="button" aria-expanded="false" aria-controls="shopMenu">
+          <span class="elBounce">Shop</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <button id="learnMenuBtn" class="navPill offMob bounce" type="button" aria-expanded="false" aria-controls="learnMenu">
+          <span class="elBounce">Learn</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <a class="navPill offMob bounce is-current-sub" href="./subscribe.html" aria-current="page">
+          <span class="elBounce">Subscription</span>
+        </a>
+        <button id="accountBtn" class="navCircle" type="button" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8.5" r="3.8" />
+            <path d="M4.5 19.5c1.8-3.8 4.4-5.4 7.5-5.4s5.7 1.6 7.5 5.4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="cartOpenBtn" class="navCircle" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2.2l2.1 10.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="10" cy="19.5" r="1.4" />
+            <circle cx="17.5" cy="19.5" r="1.4" />
+          </svg>
+          <span class="pastille" data-count="0">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="navCircle openMenuBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 9h16M4 15h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mega-Menu Overlays -->
+    <div id="shopOverlay" class="megaOverlay megaOverlay--shop"></div>
+    <div id="learnOverlay" class="megaOverlay megaOverlay--learn"></div>
+
+    <!-- Shop Mega-Menu -->
+    <div id="shopMenu" class="sousMenu" role="dialog" aria-label="Shop menu">
+      <div id="shopMenuGrid" class="shopMenuGrid"></div>
+      <div class="shopMenuFoot">
+        <span class="h6">5 core flavors + 12-can Variety Pack</span>
+        <a class="btnOmbre btnOmbre--sm" href="./shop.html" data-nav-page>
+          <span>All our products</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Learn Mega-Menu -->
+    <div id="learnMenu" class="sousMenu" role="dialog" aria-label="Learn menu">
+      <div id="learnMenuGrid" class="learnMenuGrid"></div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <aside id="mobileMenu" class="menuMobile" aria-label="Mobile menu">
+      <div class="menuMobile__top">
+        <img src="./assets/brand/monster-logo-full.png" alt="Monster Energy" style="width:98px;" />
+        <button id="mobileCloseBtn" class="closeCircle" type="button" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="menuMobile__links">
+        <a href="./index.html" data-nav-page>Home <span>→</span></a>
+        <a href="./shop.html" data-nav-page>Shop <span>→</span></a>
+        <a href="#subBuilder" data-mobile-close>Subscription <span>→</span></a>
+        <a href="./index.html#aboutSection" data-nav-page>Ingredients <span>→</span></a>
+      </div>
+      <div id="mobileFlavors" class="menuMobile__flavors"></div>
+    </aside>
+
+    <!-- Shared Pink Backdrop, Cart Drawer & Credits -->
+    <div id="pinkBackdrop" class="pinkBackdrop"></div>
+
+    <aside id="cartDrawer" class="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cartDrawer__head">
+        <span class="cartDrawer__title">Cart</span>
+        <button id="cartCloseBtn" class="closeCircle" type="button" aria-label="Close cart">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div id="cartItems" class="cartDrawer__items"></div>
+      <div id="cartFoot" class="cartDrawer__foot" style="display:none;">
+        <div class="cartSubtotalRow">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <p class="cartNote">Taxes and shipping costs<br />calculated at checkout</p>
+        <button id="cartPayBtn" class="btnOmbre cartPayBtn" type="button">
+          <span>Payment</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="creditsModal" class="creditsModal" role="dialog" aria-modal="true" aria-label="Credits">
+      <div class="creditsModal__head">
+        <span class="creditsModal__title">Credits</span>
+        <button id="creditsCloseBtn" class="closeCircle" style="width:40px;height:40px;" type="button" aria-label="Close credits">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="creditsList">
+        <div class="creditsRow">
+          <span>Design &amp; Dev</span>
+          <strong>Firstpage Studio</strong>
+        </div>
+        <div class="creditsRow">
+          <span>Portfolio</span>
+          <a href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer">firstpage-studio.pages.dev</a>
+        </div>
+        <div class="creditsRow">
+          <span>Contact</span>
+          <a href="mailto:samalarohith01@gmail.com">samalarohith01@gmail.com</a>
+        </div>
+        <div class="creditsRow">
+          <span>3D Base Mesh</span>
+          <span>ForevereQ (Sketchfab, CC-BY-4.0)</span>
+        </div>
+        <div class="creditsRow">
+          <span>Typography</span>
+          <span>Satoshi (Fontshare)</span>
+        </div>
+      </div>
+      <p class="creditsDisclaimer">
+        Unofficial concept redesign built strictly for portfolio purposes — not affiliated with or endorsed by Monster Beverage Corporation.
+      </p>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main Subscription Content -->
+    <main class="subMain">
+      <!-- 1. Diagonal Pink/Crimson Hero -->
+      <section class="subHero">
+        <div class="subHero__slash" aria-hidden="true"></div>
+
+        <div class="subHero__inner">
+          <p class="subHero__sideNote">Sign up for automatic delivery and save 10% on every case.</p>
+          <h1 class="subHero__headline">
+            Never out<br />
+            of <span class="subWordMonster"><span style="color:#ef4f62;">M</span><span style="color:#195e1c;">O</span><span style="color:#d62865;">N</span><span style="color:#b3122c;">S</span><span style="color:#2b3d73;">T</span><span style="color:#ffd372;">E</span><span style="color:#88c1f8;">R</span></span>
+          </h1>
+          <div class="subHero__canWrap">
+            <img id="subHeroCan" class="subHero__can" src="./assets/studio/ultra-rosa.png" alt="Ultra Rosa chilled can" />
+            <a class="btnOmbre subHero__cta" href="#subBuilder">
+              <span>Build your drop ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <svg class="subHero__ticker" viewBox="0 0 1440 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <path id="subTickerPath" d="M -220 74 Q 720 4 1660 74" fill="none" />
+          </defs>
+          <text>
+            <textPath id="subTickerTextPath" href="#subTickerPath" startOffset="0%">
+              WE’VE GOT WHAT YOU NEED • YOU’D CRACK ONE EVERY DAY • SAVE 10% • WE’VE GOT WHAT YOU NEED • YOU’D CRACK ONE EVERY DAY • SAVE 10% • WE’VE GOT WHAT YOU NEED • YOU’D CRACK ONE EVERY DAY • SAVE 10% • WE’VE GOT WHAT YOU NEED • YOU’D CRACK ONE EVERY DAY • SAVE 10% •
+            </textPath>
+          </text>
+        </svg>
+        <svg class="subHero__arch" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,80 Q720,-24 1440,80 L1440,80 L0,80 Z" fill="#fef7e6" />
+        </svg>
+      </section>
+
+      <!-- 2. Three Numbered Crimson Step Cards -->
+      <section class="subSteps" aria-label="How subscription works">
+        <div class="subSteps__head">
+          <p class="subSteps__eyebrow">How it works</p>
+          <h2 class="subSteps__title">Cold cases on autopilot</h2>
+        </div>
+
+        <div class="subSteps__grid">
+          <article class="stepCard">
+            <div class="stepCard__head">
+              <span class="stepCard__num">1</span>
+              <span class="stepCard__label">Choose your flavor</span>
+            </div>
+            <div class="stepCard__body">
+              <p class="stepCard__copy">Pick OG, White, Ultra Rosa, Java Mean Bean, Ultra Red, or the 12-can Variety Pack.</p>
+              <svg class="stepCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="22" y="10" width="36" height="60" rx="8" />
+                <line x1="22" y1="22" x2="58" y2="22" />
+                <line x1="22" y1="58" x2="58" y2="58" />
+                <path d="M40 29l-7 13h7l-2 11 9-14h-7l0-10Z" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stepCard">
+            <div class="stepCard__head">
+              <span class="stepCard__num">2</span>
+              <span class="stepCard__label">Pick pack &amp; cadence</span>
+            </div>
+            <div class="stepCard__body">
+              <p class="stepCard__copy">Choose a 12-pack or 24-pack case arriving every 2 weeks, month, or 6 weeks.</p>
+              <svg class="stepCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M62 34a23 23 0 0 0-40-10L16 30" />
+                <path d="M16 17v13h13" />
+                <path d="M18 46a23 23 0 0 0 40 10l6-6" />
+                <path d="M64 63V50H51" />
+              </svg>
+            </div>
+          </article>
+
+          <article class="stepCard">
+            <div class="stepCard__head">
+              <span class="stepCard__num">3</span>
+              <span class="stepCard__label">Save 10% every drop</span>
+            </div>
+            <div class="stepCard__body">
+              <p class="stepCard__copy">Lock in 10% off every recurring case with free shipping on 12+ cans.</p>
+              <svg class="stepCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="28" cy="28" r="8" fill="currentColor" stroke="none" />
+                <circle cx="52" cy="52" r="8" fill="currentColor" stroke="none" />
+                <line x1="56" y1="22" x2="24" y2="58" />
+                <circle cx="40" cy="40" r="30" />
+              </svg>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Subscription Configurator -->
+      <section id="subBuilder" class="subBuilderSection" aria-label="Subscription configurator">
+        <div class="subBuilder">
+          <div id="subBuilderVisual" class="subBuilder__visual">
+            <span class="subBuilder__seal">Save<br />10%</span>
+            <img id="subBuilderCan" class="subBuilder__can" src="./assets/studio/ultra-rosa.png" alt="Selected Monster Energy case" />
+          </div>
+
+          <div class="subBuilder__controls">
+            <h2 class="subBuilder__title">Build your recurring drop</h2>
+
+            <div>
+              <span class="builderGroup__label">1. Flavor</span>
+              <div id="subFlavorPills" class="builderPills" role="group" aria-label="Choose flavor"></div>
+            </div>
+
+            <div>
+              <span class="builderGroup__label">2. Case size</span>
+              <div id="subPackPills" class="builderPills" role="group" aria-label="Choose case size"></div>
+            </div>
+
+            <div>
+              <span class="builderGroup__label">3. Delivery cadence</span>
+              <div id="subCadencePills" class="builderPills" role="group" aria-label="Choose delivery cadence"></div>
+            </div>
+
+            <div class="builderPriceBar">
+              <div class="builderPriceLeft">
+                <span id="builderPriceOld" class="builderPriceOld">$29.99</span>
+                <span id="builderPriceNow" class="builderPriceNow">$26.99</span>
+                <span class="builderPricePer">/ delivery</span>
+              </div>
+              <span class="builderShipNote">Free shipping 12+</span>
+            </div>
+
+            <button id="builderSubmitBtn" class="btnOmbre builderSubmitBtn" type="button">
+              <span id="builderSubmitLabel">Start subscription — $26.99</span>
+            </button>
+            <p class="builderDisclaimer">Simulated concept flow — adds a recurring item directly into your local demo cart.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Quick-Subscribe 3x2 Catalog -->
+      <section class="subCatalog" aria-label="Subscribe to any flavor">
+        <div class="subCatalog__bar">
+          <h2 class="subCatalog__heading">Pick a favorite straight up</h2>
+          <a href="./shop.html" data-nav-page style="height:42px;padding:0 20px;border-radius:2em;background:#0e0e0e;color:#fef7e6;font-size:14px;font-weight:500;display:inline-flex;align-items:center;">All flavors</a>
+        </div>
+        <div id="subCatalogGrid" class="subCatalog__grid"></div>
+      </section>
+    </main>
+
+    <!-- Shared Option A Editorial Footer -->
+    <footer class="siteFooter">
+      <div class="footerTop">
+        <div class="socialCluster">
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v4h3v8h4v-8h3l1-4h-4V6.8c0-.5.4-.8.9-.8H15V3Z" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="9" width="3.5" height="11" /><circle cx="5.25" cy="5.25" r="1.8" /><path d="M11 9v11m0-6.5c0-2.5 1.8-4.5 4.2-4.5 2.4 0 3.8 1.6 3.8 4.5V20" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></span>
+          </a>
+        </div>
+        <button id="backToTopBtn" class="btnOmbre btnOmbre--sm" type="button" style="--btn-bg:#ffffff;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+          <span>Back to top ↑</span>
+        </button>
+      </div>
+
+      <div class="footerCenterpiece">
+        <img class="footerSticker footerSticker--1" src="./assets/stickers/og-monster/1.png" alt="" aria-hidden="true" loading="lazy" />
+        <div class="footerGiantWord" aria-hidden="true">UNLEASH</div>
+        <img class="footerSticker footerSticker--2" src="./assets/stickers/white-monster/2.png" alt="" aria-hidden="true" loading="lazy" />
+        <img class="footerSticker footerSticker--3" src="./assets/stickers/ultra-rosa/1.png" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+
+      <div class="footerBottom">
+        <span>2026 © Monster Energy — Unofficial Concept Redesign by Firstpage Studio</span>
+        <div class="footerLegal">
+          <a href="#" data-stub="Portfolio concept — no real terms of sale.">Terms of use</a>
+          <a href="#" data-stub="Portfolio concept — no real orders or refunds.">Refund policy</a>
+          <button id="creditsOpenBtn" type="button">Credits</button>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/subscribe.js"></script>
+  </body>
+</html>
