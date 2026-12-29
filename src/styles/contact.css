@@ -1,0 +1,437 @@
+/* Contact Page — Pastel Pink Canvas (#f6b1cf) + Editorial Hairline Split */
+
+html.contactPage,
+body.contactPage {
+  background: var(--accent-pink);
+}
+
+.navPill.is-current-learn {
+  border-color: var(--ink);
+  background: var(--accent-blue);
+  color: var(--ink);
+}
+
+.contactMain {
+  background: var(--accent-pink);
+  min-height: 100vh;
+  padding: clamp(120px, 12vw, 160px) var(--gutter) clamp(64px, 8vw, 108px);
+}
+
+/* Header */
+.contactHero {
+  max-width: 820px;
+  margin: 0 auto clamp(34px, 4.5vw, 56px);
+  text-align: center;
+}
+
+.contactEyebrow {
+  margin: 0 0 12px;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(14, 14, 14, 0.72);
+}
+
+.contactTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(54px, 10vw, 148px);
+  line-height: 0.88;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.contactLead {
+  margin: 18px auto 0;
+  max-width: 560px;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* 2-Column Split */
+.contactGrid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(20px, 2.8vw, 34px);
+  align-items: start;
+}
+
+.contactInfoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactCard {
+  background: var(--bg-cream);
+  border: var(--border-ink);
+  border-radius: var(--radius-panel);
+  padding: 24px 26px;
+}
+
+.contactCard--pigeon {
+  padding: 0;
+  overflow: hidden;
+}
+
+.pigeonBanner {
+  background: var(--accent-yellow);
+  border-bottom: var(--border-ink);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pigeonBanner svg {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 96px;
+}
+
+.pigeonBanner__tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--surface-white);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pigeonBanner__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.contactCard__body {
+  padding: 22px 24px 24px;
+}
+
+.contactEmailRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: var(--border-ink);
+}
+
+.contactEmailLink {
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-weight: 500;
+  word-break: break-word;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.copyBtn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--surface-white);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.copyBtn:hover {
+  background: var(--ink);
+  color: var(--bg-cream);
+}
+
+.contactMetaList {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactMetaList li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14.5px;
+}
+
+.contactMetaList span {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.contactMetaList a,
+.contactMetaList strong {
+  font-weight: 500;
+  text-align: right;
+}
+
+.contactMetaList a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contactCard__kicker {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+}
+
+.contactCard__copy {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.contactQuickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.contactChipLink {
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--surface-white);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.contactChipLink:hover {
+  background: var(--ink);
+  color: var(--surface-white);
+}
+
+/* Right Form Card */
+.contactFormCard {
+  background: var(--surface-white);
+  border: var(--border-ink);
+  border-radius: var(--radius-panel);
+  padding: clamp(24px, 3vw, 38px);
+}
+
+.contactForm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.contactForm__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.demoBadge {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--accent-sage);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topicRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topicPill {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.topicPill:hover {
+  background: var(--accent-yellow);
+}
+
+.topicPill.is-active {
+  background: var(--ink);
+  color: var(--surface-white);
+}
+
+.fieldGroup {
+  margin-bottom: 18px;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fieldInput,
+.fieldTextarea {
+  width: 100%;
+  border: var(--border-ink);
+  border-radius: 12px;
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.4;
+  padding: 13px 15px;
+  transition: background 0.15s ease, outline-color 0.15s ease;
+}
+
+.fieldInput:focus,
+.fieldTextarea:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  background: var(--surface-white);
+}
+
+.fieldTextarea {
+  min-height: 138px;
+  resize: vertical;
+}
+
+.fieldError {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #b3122c;
+  font-weight: 500;
+  min-height: 18px;
+}
+
+.contactSubmit {
+  width: 100%;
+  --btn-bg: var(--accent-yellow);
+  --btn-ink: var(--ink);
+  --btn-shadow: var(--ink);
+}
+
+.formFootnote {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-60);
+  text-align: center;
+}
+
+/* Confirmation State */
+.contactSuccess {
+  text-align: center;
+  padding: 18px 8px;
+}
+
+.contactSuccess__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: var(--border-ink);
+  background: var(--accent-sage);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contactSuccess__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.5vw, 36px);
+  text-transform: uppercase;
+}
+
+.contactSuccess__summary {
+  margin: 16px auto 22px;
+  max-width: 460px;
+  padding: 16px 18px;
+  border: var(--border-ink);
+  border-radius: 14px;
+  background: var(--bg-cream);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.contactSuccess__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 880px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .contactMain {
+    padding: 108px var(--gutter) 56px;
+  }
+  .fieldRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .pigeonBanner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

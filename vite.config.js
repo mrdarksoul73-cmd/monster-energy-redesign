@@ -12,6 +12,8 @@ export default defineConfig({
         subscribe: resolve(__dirname, 'subscribe.html'),
         ingredients: resolve(__dirname, 'ingredients.html'),
         faq: resolve(__dirname, 'faq.html'),
+        contact: resolve(__dirname, 'contact.html'),
+        account: resolve(__dirname, 'account.html'),
       },
     },
   },

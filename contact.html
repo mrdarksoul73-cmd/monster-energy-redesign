@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" class="contactPage">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Monster Energy | Firstpage Studio</title>
+    <link rel="icon" type="image/png" href="./assets/brand/monster-claw-icon.png" />
+    <link rel="preload" href="./assets/fonts/Satoshi-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/global.css" />
+    <link rel="stylesheet" href="./src/styles/contact.css" />
+    <script>try{if(sessionStorage.getItem('monster-curtain-exit')==='1'){document.documentElement.classList.add('curtain-hold');}}catch(e){}</script>
+  </head>
+  <body class="logoNeg contactPage">
+    <!-- SVG Page Transition Curtain -->
+    <div id="transition" aria-hidden="true">
+      <div class="transition__band--a"></div>
+      <div class="transition__band--b"></div>
+    </div>
+
+    <!-- Floating Pill Header -->
+    <header class="siteHeader">
+      <a class="headerLogoWrap" href="./index.html" data-nav-page aria-label="Monster Energy Home">
+        <img class="headerLogo" src="./assets/brand/monster-logo-full.png" alt="Monster Energy" />
+      </a>
+      <nav class="headerNav" aria-label="Primary navigation">
+        <button id="shopMenuBtn" class="navPill offMob bounce" type="button" aria-expanded="false" aria-controls="shopMenu">
+          <span class="elBounce">Shop</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <button id="learnMenuBtn" class="navPill offMob bounce is-current-learn" type="button" aria-expanded="false" aria-controls="learnMenu">
+          <span class="elBounce">Learn</span>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5l4 4 4-4" /></svg>
+        </button>
+        <a class="navPill offMob bounce" href="./subscribe.html" data-nav-page>
+          <span class="elBounce">Subscription</span>
+        </a>
+        <button id="accountBtn" class="navCircle" type="button" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8.5" r="3.8" />
+            <path d="M4.5 19.5c1.8-3.8 4.4-5.4 7.5-5.4s5.7 1.6 7.5 5.4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="cartOpenBtn" class="navCircle" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 4h2.2l2.1 10.6a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="10" cy="19.5" r="1.4" />
+            <circle cx="17.5" cy="19.5" r="1.4" />
+          </svg>
+          <span class="pastille" data-count="0">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="navCircle openMenuBtn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 9h16M4 15h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mega-Menu Overlays -->
+    <div id="shopOverlay" class="megaOverlay megaOverlay--shop"></div>
+    <div id="learnOverlay" class="megaOverlay megaOverlay--learn"></div>
+
+    <!-- Shop Mega-Menu -->
+    <div id="shopMenu" class="sousMenu" role="dialog" aria-label="Shop menu">
+      <div id="shopMenuGrid" class="shopMenuGrid"></div>
+      <div class="shopMenuFoot">
+        <span class="h6">5 core flavors + 12-can Variety Pack</span>
+        <a class="btnOmbre btnOmbre--sm" href="./shop.html" data-nav-page>
+          <span>All our products</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Learn Mega-Menu -->
+    <div id="learnMenu" class="sousMenu" role="dialog" aria-label="Learn menu">
+      <div id="learnMenuGrid" class="learnMenuGrid"></div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <aside id="mobileMenu" class="menuMobile" aria-label="Mobile menu">
+      <div class="menuMobile__top">
+        <img src="./assets/brand/monster-logo-full.png" alt="Monster Energy" style="width:98px;" />
+        <button id="mobileCloseBtn" class="closeCircle" type="button" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="menuMobile__links">
+        <a href="./index.html" data-nav-page>Home <span>→</span></a>
+        <a href="./shop.html" data-nav-page>Shop <span>→</span></a>
+        <a href="./subscribe.html" data-nav-page>Subscription <span>→</span></a>
+        <a href="./ingredients.html" data-nav-page>Ingredients <span>→</span></a>
+        <a href="./faq.html" data-nav-page>FAQ <span>→</span></a>
+        <a href="./contact.html" data-mobile-close>Contact <span>→</span></a>
+        <a href="./account.html" data-nav-page>Account <span>→</span></a>
+      </div>
+      <div id="mobileFlavors" class="menuMobile__flavors"></div>
+    </aside>
+
+    <!-- Shared Pink Backdrop, Cart Drawer & Credits -->
+    <div id="pinkBackdrop" class="pinkBackdrop"></div>
+
+    <aside id="cartDrawer" class="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="cartDrawer__head">
+        <span class="cartDrawer__title">Cart</span>
+        <button id="cartCloseBtn" class="closeCircle" type="button" aria-label="Close cart">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div id="cartItems" class="cartDrawer__items"></div>
+      <div id="cartFoot" class="cartDrawer__foot" style="display:none;">
+        <div class="cartSubtotalRow">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">$0.00</span>
+        </div>
+        <p class="cartNote">Taxes and shipping costs<br />calculated at checkout</p>
+        <button id="cartPayBtn" class="btnOmbre cartPayBtn" type="button">
+          <span>Payment</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="creditsModal" class="creditsModal" role="dialog" aria-modal="true" aria-label="Credits">
+      <div class="creditsModal__head">
+        <span class="creditsModal__title">Credits</span>
+        <button id="creditsCloseBtn" class="closeCircle" style="width:40px;height:40px;" type="button" aria-label="Close credits">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l12 12M15 3L3 15" /></svg>
+        </button>
+      </div>
+      <div class="creditsList">
+        <div class="creditsRow">
+          <span>Design &amp; Dev</span>
+          <strong>Firstpage Studio</strong>
+        </div>
+        <div class="creditsRow">
+          <span>Portfolio</span>
+          <a href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer">firstpage-studio.pages.dev</a>
+        </div>
+        <div class="creditsRow">
+          <span>Contact</span>
+          <a href="mailto:samalarohith01@gmail.com">samalarohith01@gmail.com</a>
+        </div>
+        <div class="creditsRow">
+          <span>3D Base Mesh</span>
+          <span>ForevereQ (Sketchfab, CC-BY-4.0)</span>
+        </div>
+        <div class="creditsRow">
+          <span>Typography</span>
+          <span>Satoshi (Fontshare)</span>
+        </div>
+      </div>
+      <p class="creditsDisclaimer">
+        Unofficial concept redesign built strictly for portfolio purposes — not affiliated with or endorsed by Monster Beverage Corporation.
+      </p>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main Contact Content -->
+    <main class="contactMain">
+      <section class="contactHero">
+        <p class="contactEyebrow">Say hello</p>
+        <h1 class="contactTitle">Contact</h1>
+        <p class="contactLead">Questions about the concept build, flavors, or want a site like this for your brand? Drop a note — the pigeon delivers fast.</p>
+      </section>
+
+      <section class="contactGrid" aria-label="Contact details and message form">
+        <!-- Left Info Column -->
+        <div class="contactInfoCol">
+          <article class="contactCard contactCard--pigeon">
+            <div class="pigeonBanner">
+              <svg viewBox="0 0 160 160" fill="none" aria-hidden="true">
+                <path d="M68 122v22M88 122v22M60 144h16M80 144h16" stroke="#e72f63" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="82" cy="90" rx="34" ry="30" fill="#2b3d73" stroke="#0e0e0e" stroke-width="4"/>
+                <circle cx="66" cy="52" r="16" fill="#88c1f8" stroke="#0e0e0e" stroke-width="4"/>
+                <path d="M51 50l-18 4 18 8Z" fill="#ffd372" stroke="#0e0e0e" stroke-width="3.5"/>
+                <circle cx="62" cy="49" r="3.2" fill="#0e0e0e"/>
+                <rect x="20" y="34" width="24" height="17" rx="2" transform="rotate(-18 20 34)" fill="#fff" stroke="#0e0e0e" stroke-width="3"/>
+                <path d="M22 36l12 8 10-10" stroke="#0e0e0e" stroke-width="2.5" fill="none"/>
+                <rect x="64" y="84" width="42" height="30" rx="5" fill="#e72f63" stroke="#0e0e0e" stroke-width="3.5"/>
+                <path d="M64 94h42" stroke="#fff" stroke-width="4"/>
+              </svg>
+              <div>
+                <span class="pigeonBanner__tag">Direct desk</span>
+                <h2 class="pigeonBanner__title">Firstpage Studio</h2>
+              </div>
+            </div>
+            <div class="contactCard__body">
+              <div class="contactEmailRow">
+                <a class="contactEmailLink" href="mailto:samalarohith01@gmail.com">samalarohith01@gmail.com</a>
+                <button id="copyEmailBtn" class="copyBtn" type="button">Copy email</button>
+              </div>
+              <ul class="contactMetaList">
+                <li><span>Portfolio</span><a href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer">firstpage-studio.pages.dev</a></li>
+                <li><span>Replies</span><strong>Usually within 24 hours</strong></li>
+                <li><span>Role</span><strong>Design, 3D &amp; Frontend</strong></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="contactCard">
+            <p class="contactCard__kicker">Quick answers first</p>
+            <p class="contactCard__copy">Looking for caffeine mg, Zero Sugar vs OG comparisons, pack discounts, or how the recurring drop works?</p>
+            <div class="contactQuickLinks">
+              <a class="contactChipLink" href="./faq.html" data-nav-page>Browse FAQ →</a>
+              <a class="contactChipLink" href="./ingredients.html" data-nav-page>See ingredients →</a>
+              <a class="contactChipLink" href="./account.html" data-nav-page>Demo account →</a>
+            </div>
+          </article>
+
+          <article class="contactCard">
+            <p class="contactCard__kicker">Unofficial concept note</p>
+            <p class="contactCard__copy">This storefront is a portfolio redesign created by Firstpage Studio and is not affiliated with Monster Beverage Corporation. For official product inquiries, visit monsterenergy.com.</p>
+          </article>
+        </div>
+
+        <!-- Right Interactive Form Column -->
+        <div class="contactFormCard">
+          <div id="contactFormWrap">
+            <div class="contactForm__head">
+              <h2 class="contactForm__title">Send a note</h2>
+              <span class="demoBadge">Client-side demo</span>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="fieldGroup">
+                <span class="fieldLabel" id="topicLabel">Topic</span>
+                <div class="topicRow" role="radiogroup" aria-labelledby="topicLabel">
+                  <button type="button" class="topicPill is-active" data-topic="General">General</button>
+                  <button type="button" class="topicPill" data-topic="Flavors & Info">Flavors &amp; Info</button>
+                  <button type="button" class="topicPill" data-topic="Portfolio / Hire Me">Portfolio / Hire Me</button>
+                  <button type="button" class="topicPill" data-topic="Feedback">Feedback</button>
+                </div>
+              </div>
+
+              <div class="fieldRow">
+                <div class="fieldGroup">
+                  <label class="fieldLabel" for="contactName">Name</label>
+                  <input id="contactName" class="fieldInput" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required />
+                  <p class="fieldError" id="errName"></p>
+                </div>
+                <div class="fieldGroup">
+                  <label class="fieldLabel" for="contactEmail">Email</label>
+                  <input id="contactEmail" class="fieldInput" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required />
+                  <p class="fieldError" id="errEmail"></p>
+                </div>
+              </div>
+
+              <div class="fieldGroup">
+                <label class="fieldLabel" for="contactMessage">Message</label>
+                <textarea id="contactMessage" class="fieldTextarea" name="message" placeholder="Tell us what you are looking for or what you liked on the redesign..." required></textarea>
+                <p class="fieldError" id="errMessage"></p>
+              </div>
+
+              <button class="btnOmbre contactSubmit" type="submit">
+                <span>Send message →</span>
+              </button>
+              <p class="formFootnote">No backend server is attached — submitting previews your message locally and gives you a one-click email link.</p>
+            </form>
+          </div>
+
+          <div id="contactSuccess" class="contactSuccess" hidden>
+            <div class="contactSuccess__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+            </div>
+            <h2 class="contactSuccess__title">Message queued</h2>
+            <p class="contactCard__copy">Demo mode confirmed — nothing was sent to a server yet. Open it pre-filled in your email app to reach Firstpage Studio directly.</p>
+            <div id="contactSuccessSummary" class="contactSuccess__summary"></div>
+            <div class="contactSuccess__actions">
+              <a id="mailtoLaunchBtn" class="btnOmbre btnOmbre--sm" href="mailto:samalarohith01@gmail.com" style="--btn-bg:#ffd372;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+                <span>Open in email app →</span>
+              </a>
+              <button id="contactResetBtn" class="btnOmbre btnOmbre--sm" type="button" style="--btn-bg:#ffffff;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+                <span>Write another</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Option A Editorial Footer -->
+    <footer class="siteFooter">
+      <div class="footerTop">
+        <div class="socialCluster">
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6v4h3v8h4v-8h3l1-4h-4V6.8c0-.5.4-.8.9-.8H15V3Z" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="9" width="3.5" height="11" /><circle cx="5.25" cy="5.25" r="1.8" /><path d="M11 9v11m0-6.5c0-2.5 1.8-4.5 4.2-4.5 2.4 0 3.8 1.6 3.8 4.5V20" /></svg></span>
+          </a>
+          <a class="btnOmbre btnOmbre--circle socialCircle" href="https://firstpage-studio.pages.dev" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></span>
+          </a>
+        </div>
+        <button id="backToTopBtn" class="btnOmbre btnOmbre--sm" type="button" style="--btn-bg:#ffffff;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
+          <span>Back to top ↑</span>
+        </button>
+      </div>
+
+      <div class="footerCenterpiece">
+        <img class="footerSticker footerSticker--1" src="./assets/stickers/og-monster/1.png" alt="" aria-hidden="true" loading="lazy" />
+        <div class="footerGiantWord" aria-hidden="true">UNLEASH</div>
+        <img class="footerSticker footerSticker--2" src="./assets/stickers/white-monster/2.png" alt="" aria-hidden="true" loading="lazy" />
+        <img class="footerSticker footerSticker--3" src="./assets/stickers/ultra-rosa/1.png" alt="" aria-hidden="true" loading="lazy" />
+      </div>
+
+      <div class="footerBottom">
+        <span>2026 © Monster Energy — Unofficial Concept Redesign by Firstpage Studio</span>
+        <div class="footerLegal">
+          <a href="#" data-stub="Portfolio concept — no real terms of sale.">Terms of use</a>
+          <a href="#" data-stub="Portfolio concept — no real orders or refunds.">Refund policy</a>
+          <button id="creditsOpenBtn" type="button">Credits</button>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/contact.js"></script>
+  </body>
+</html>
