@@ -107,22 +107,6 @@ const LEARN_CARDS = [
       <path d="M132 18l5 15 15-4-10 12 10 12-15-4-5 15-5-15-15 4 10-12-10-12 15 4Z" fill="#2b3d73"/>
     </svg>`,
   },
-  {
-    label: 'Contact',
-    bg: '#f6b1cf',
-    href: './contact.html',
-    svg: `<svg viewBox="0 0 160 160" fill="none">
-      <path d="M68 122v22M88 122v22M60 144h16M80 144h16" stroke="#e72f63" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="82" cy="90" rx="34" ry="30" fill="#2b3d73" stroke="#0e0e0e" stroke-width="4"/>
-      <circle cx="66" cy="52" r="16" fill="#88c1f8" stroke="#0e0e0e" stroke-width="4"/>
-      <path d="M51 50l-18 4 18 8Z" fill="#ffd372" stroke="#0e0e0e" stroke-width="3.5"/>
-      <circle cx="62" cy="49" r="3.2" fill="#0e0e0e"/>
-      <rect x="20" y="34" width="24" height="17" rx="2" transform="rotate(-18 20 34)" fill="#fff" stroke="#0e0e0e" stroke-width="3"/>
-      <path d="M22 36l12 8 10-10" stroke="#0e0e0e" stroke-width="2.5" fill="none"/>
-      <rect x="64" y="84" width="42" height="30" rx="5" fill="#e72f63" stroke="#0e0e0e" stroke-width="3.5"/>
-      <path d="M64 94h42" stroke="#fff" stroke-width="4"/>
-    </svg>`,
-  },
 ];
 
 export function initShell({ setLenisLocked, onSelectFlavor } = {}) {

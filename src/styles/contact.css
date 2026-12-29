@@ -5,9 +5,9 @@ body.contactPage {
   background: var(--accent-pink);
 }
 
-.navPill.is-current-learn {
+.navPill.is-current-contact {
   border-color: var(--ink);
-  background: var(--accent-blue);
+  background: var(--accent-yellow);
   color: var(--ink);
 }
 
