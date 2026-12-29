@@ -50,13 +50,14 @@ function scheduleBackgroundPreload() {
   const extraStickers = HERO_FLAVORS.filter((_fl, i) => i !== currentIdx).flatMap((fl) => fl.stickers);
   let sIdx = 0;
   const loadNextSticker = () => {
-    if (sIdx >= extraStickers.length) {
-      schedule(() => viewer?.preloadRemaining());
-      return;
-    }
+    if (sIdx >= extraStickers.length) return;
     const pre = new Image();
     pre.src = extraStickers[sIdx++];
-    const done = () => schedule(loadNextSticker);
+    const done = () => {
+      // Pre-decode RGBA bitmap during idle time so first flavor switch never stalls
+      const p = pre.decode ? pre.decode().catch(() => {}) : Promise.resolve();
+      p.finally(() => schedule(loadNextSticker));
+    };
     if (pre.complete) done();
     else {
       pre.onload = done;
@@ -64,6 +65,8 @@ function scheduleBackgroundPreload() {
     }
   };
   schedule(loadNextSticker);
+  // Warm remaining 3D GLBs + PBR textures concurrently on idle frames
+  setTimeout(() => viewer?.preloadRemaining(), 220);
 }
 
 function initViewerDeferred() {

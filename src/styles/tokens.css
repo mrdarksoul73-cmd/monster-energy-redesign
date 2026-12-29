@@ -1,21 +1,21 @@
-/* Local Satoshi Webfonts (Fontshare — Free) */
+/* Local Satoshi Webfonts (Fontshare — Free, bundled relatively so subpaths like /monster/ work cleanly) */
 @font-face {
   font-family: "Satoshi";
-  src: url("/assets/fonts/Satoshi-300.woff2") format("woff2");
+  src: url("../fonts/Satoshi-300.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Satoshi";
-  src: url("/assets/fonts/Satoshi-400.woff2") format("woff2");
+  src: url("../fonts/Satoshi-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Satoshi";
-  src: url("/assets/fonts/Satoshi-500.woff2") format("woff2");
+  src: url("../fonts/Satoshi-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;

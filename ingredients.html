@@ -189,15 +189,25 @@
         </div>
 
         <div id="ingRevealStage" class="ingRevealStage">
-          <div id="ingRevealCard" class="ingRevealCard">
-            <span id="ingRevealBadge" class="ingRevealCard__badge">Classic Blend</span>
-            <img id="ingRevealImg" src="./assets/studio/og-monster.png" alt="OG Monster chilled can" />
+          <div id="ingRevealCardWrap" class="ingRevealCardWrap">
+            <img id="ingStickerA" class="ingCardSticker ingCardSticker--a" src="./assets/stickers/og-monster/1.png" alt="" aria-hidden="true" />
+            <div id="ingRevealCard" class="ingRevealCard">
+              <div id="ingRevealWatermark" class="ingRevealCard__wm" aria-hidden="true">ORIGINAL<br />GREEN</div>
+              <span id="ingRevealBadge" class="ingRevealCard__badge">Classic Blend</span>
+              <img id="ingRevealImg" class="ingRevealCard__can" src="./assets/studio/og-monster.png" alt="OG Monster chilled can" />
+            </div>
+            <div id="ingRevealSeal" class="ingRevealSeal" aria-hidden="true">
+              <span id="ingSealVal" class="ingRevealSeal__val">230</span>
+              <span id="ingSealUnit" class="ingRevealSeal__unit">kcal</span>
+            </div>
           </div>
 
           <div id="ingRevealText" class="ingRevealText">
             <p id="ingRevealEyebrow" class="ingRevealText__eyebrow">473 mL • 16 FL OZ</p>
             <h2 id="ingRevealTitle" class="ingRevealText__title">OG Monster</h2>
+            <p id="ingRevealNotes" class="ingRevealText__notes">Sweet citrus • Crisp fizz</p>
             <p id="ingRevealCopy" class="ingRevealText__copy"></p>
+            <div id="ingQuickStats" class="ingQuickStats"></div>
             <div class="ingRevealText__actions">
               <a id="ingRevealLink" class="btnOmbre btnOmbre--sm" href="./product.html?id=og-monster" data-nav-page style="--btn-bg:#95d600;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
                 <span>Full nutrition facts →</span>
@@ -256,7 +266,22 @@
         </article>
       </section>
 
-      <!-- 5. CTA Band -->
+      <!-- 5. Editorial Photography Teaser (reusing portrait shot) -->
+      <section class="ingPhotoTeaser" aria-label="Formula transparency">
+        <div class="ingPhotoTeaser__inner">
+          <div class="ingPhotoTeaser__frame">
+            <img src="./assets/lifestyle/story/ingredients-portrait.jpg" alt="Chilled golden tonic glass with lime, sliced ginseng, and roasted coffee beans on travertine" loading="lazy" />
+          </div>
+          <div class="ingPhotoTeaser__copy">
+            <span class="ingPhotoTeaser__tag">No mystery labels</span>
+            <h2 class="ingPhotoTeaser__title">Built to read in two seconds.</h2>
+            <p>Every figure across this portfolio concept reflects approximate per-can nutrition so you can immediately tell Zero Sugar (10 kcal, 0 g sugar) apart from OG Monster (54 g) and brewed Java Mean Bean (36 g).</p>
+            <p class="ingPhotoTeaser__sub">All three builds share stacked B-vitamins, taurine, and Panax ginseng root extract — served best straight from the fridge.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CTA Band -->
       <section class="ingCtaBand">
         <h2 class="ingCtaBand__title">Pick your build and stock the fridge.</h2>
         <div class="ingCtaBand__actions">

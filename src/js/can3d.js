@@ -29,6 +29,39 @@ export class HeroCanViewer {
     if (autoStart) this.start();
   }
 
+  warmupHolder(holder) {
+    if (!holder || !this.renderer || !this.scene || !this.camera) return;
+    // Upload all PBR textures to GPU VRAM & pre-compile shaders during idle time
+    // so the VERY FIRST switch to each flavor has zero hitch/lag.
+    const seen = new Set();
+    holder.traverse((obj) => {
+      if (!obj.isMesh || !obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        const maps = [mat.map, mat.normalMap, mat.roughnessMap, mat.metalnessMap, mat.aoMap, mat.emissiveMap, mat.alphaMap];
+        for (const tex of maps) {
+          if (tex && !seen.has(tex)) {
+            seen.add(tex);
+            try {
+              this.renderer.initTexture(tex);
+            } catch {
+              /* ignore unsupported texture init */
+            }
+          }
+        }
+      }
+    });
+    // Temporarily attach for synchronous shader compilation (never rendered to canvas!)
+    const prevParent = holder.parent;
+    if (!prevParent) this.stageGroup.add(holder);
+    try {
+      this.renderer.compile(this.scene, this.camera);
+    } catch {
+      /* ignore compile errors */
+    }
+    if (!prevParent) this.stageGroup.remove(holder);
+  }
+
   preloadRemaining() {
     const rest = this.flavors.filter((f) => !this.cache.has(f.id));
     let i = 0;
@@ -36,12 +69,19 @@ export class HeroCanViewer {
       if (i >= rest.length) return;
       const f = rest[i++];
       this.preload(f)
+        .then((holder) => {
+          // Warm up textures & shader program strictly on an idle frame
+          const idle = window.requestIdleCallback
+            ? (cb) => window.requestIdleCallback(cb, { timeout: 600 })
+            : (cb) => setTimeout(cb, 60);
+          idle(() => this.warmupHolder(holder));
+        })
         .catch(() => {})
         .finally(() => {
           const schedule = window.requestIdleCallback
             ? (cb) => window.requestIdleCallback(cb, { timeout: 900 })
             : (cb) => setTimeout(cb, 260);
-          schedule(() => setTimeout(step, 140));
+          schedule(() => setTimeout(step, 180));
         });
     };
     step();
