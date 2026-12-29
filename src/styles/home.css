@@ -12,12 +12,17 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.55s ease;
+  contain: layout style paint;
+  transform: translateZ(0);
+  will-change: opacity;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #intro.off {
   opacity: 0;
-  visibility: hidden;
   pointer-events: none;
+}
+#intro[hidden] {
+  display: none;
 }
 
 .introStack {
@@ -46,8 +51,29 @@
   letter-spacing: 0.08em;
 }
 .introLetter {
+  position: relative;
   display: inline-block;
-  transition: color 0.3s ease, transform 0.35s ease;
+  will-change: transform;
+  animation: introLift 0.56s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--lt-i, 0) * 65ms) both;
+}
+.introLetter::after {
+  content: attr(data-ch);
+  position: absolute;
+  inset: 0;
+  color: var(--lt-c, var(--accent-acid));
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  animation: introTint 0.56s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--lt-i, 0) * 65ms) both;
+}
+
+@keyframes introLift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  45%      { transform: translate3d(0, -0.04em, 0); }
+}
+@keyframes introTint {
+  0%, 100% { opacity: 0; }
+  38%, 62% { opacity: 1; }
 }
 
 .introSpark {
@@ -55,6 +81,7 @@
   width: clamp(20px, 2.5vw, 38px);
   height: auto;
   color: var(--ink);
+  will-change: transform, opacity;
   animation: sparkTwinkle 1.4s ease-in-out infinite alternate;
 }
 .introSpark--1 { top: -8%; left: 10%; animation-delay: 0s; }
@@ -111,7 +138,7 @@
   padding: 0 4vw;
 }
 
-/* Floating Risograph Sticker Layer */
+/* Floating Risograph Sticker Layer (burst behind 3D can -> parallax -> idle float) */
 .heroStickers {
   position: absolute;
   inset: 0;
@@ -121,35 +148,34 @@
 
 .heroSticker {
   position: absolute;
-  width: clamp(110px, 15.5vw, 255px);
+  width: calc(clamp(108px, 13.8vw, 224px) * var(--stk-scale, 1));
   height: auto;
+  transform-origin: center center;
   will-change: transform, opacity;
-  transition: opacity 0.38s ease, transform 0.6s cubic-bezier(0.22, 1, 0.32, 1);
+  opacity: 0;
 }
 
-.heroSticker--tl { top: 17%; left: 7%;  --rot: -10deg; }
-.heroSticker--tr { top: 18%; right: 7%; --rot:  11deg; }
-.heroSticker--bl { bottom: 15%; left: 10%; --rot: 8deg; }
-.heroSticker--br { bottom: 14%; right: 9%; --rot: -9deg; }
+.heroSticker--1 { left: 13%; top: 17%; }
+.heroSticker--2 { left: 74%; top: 30%; }
+.heroSticker--3 { left: 5%;  top: 56%; }
+.heroSticker--4 { left: 67%; top: 62%; }
 
-.heroSticker.is-leaving {
-  opacity: 0;
-  transform: scale(0.76) rotate(var(--rot));
+.heroStickerParallax {
+  will-change: transform;
 }
 
 .heroSticker img {
   width: 100%;
   height: auto;
-  filter: none;
   animation: stickerFloat 5.2s ease-in-out infinite alternate;
 }
-.heroSticker--tr img { animation-delay: -1.3s; animation-duration: 5.8s; }
-.heroSticker--bl img { animation-delay: -2.6s; animation-duration: 4.9s; }
-.heroSticker--br img { animation-delay: -3.7s; animation-duration: 6.1s; }
+.heroSticker--2 img { animation-delay: -1.3s; animation-duration: 5.8s; }
+.heroSticker--3 img { animation-delay: -2.6s; animation-duration: 4.9s; }
+.heroSticker--4 img { animation-delay: -3.7s; animation-duration: 6.1s; }
 
 @keyframes stickerFloat {
-  from { transform: translateY(-10px) rotate(calc(var(--rot) - 2.5deg)); }
-  to   { transform: translateY(10px) rotate(calc(var(--rot) + 2.5deg)); }
+  from { transform: translateY(-9px) rotate(-2.5deg); }
+  to   { transform: translateY(9px) rotate(2.5deg); }
 }
 
 /* Three.js WebGL Can Canvas */
@@ -379,47 +405,20 @@
 }
 
 /* ============================================================================
-   Section 2: .c-imagesDuo (Full-Bleed 50/50 Hairline Split)
-   ============================================================================ */
-.c-imagesDuo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: var(--border-ink);
-  border-bottom: var(--border-ink);
-  background: var(--bg-cream);
-}
-.duoCell {
-  position: relative;
-  aspect-ratio: 1.05;
-  overflow: hidden;
-}
-.duoCell:first-child {
-  border-right: var(--border-ink);
-}
-.duoCell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.25, 1);
-}
-.duoCell:hover img {
-  transform: scale(1.04);
-}
-
-/* ============================================================================
-   Section 3: .c-wordParagraph ("FLAVORS")
+   Section 2: .c-wordParagraph ("FLAVORS" — 100% unclipped, zero overlapping imagery)
    ============================================================================ */
 .c-wordParagraph {
   position: relative;
   background: var(--bg-cream);
-  padding: 0 var(--gutter) 54px;
+  padding: 56px var(--gutter) 54px;
+  border-top: var(--border-ink);
   overflow: hidden;
 }
 .flavorsCropWord {
-  margin: -0.18em calc(-1 * var(--gutter)) 24px;
+  margin: 0 calc(-1 * var(--gutter)) 28px;
   font-weight: 300;
-  font-size: clamp(84px, 21.8vw, 415px);
-  line-height: 0.86;
+  font-size: clamp(72px, 19.6vw, 370px);
+  line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   text-align: center;
@@ -678,11 +677,6 @@
   --btn-shadow: var(--chrome-navy);
   min-width: 220px;
 }
-.subFootnote {
-  font-size: 14px;
-  color: var(--ink-60);
-  margin: 26px auto 0;
-}
 
 .subRocket {
   position: absolute;
@@ -790,13 +784,6 @@
 }
 
 @media (max-width: 767px) {
-  .c-imagesDuo {
-    grid-template-columns: 1fr;
-  }
-  .duoCell:first-child {
-    border-right: 0;
-    border-bottom: var(--border-ink);
-  }
   .flavorsLeadRow {
     grid-template-columns: 1fr;
   }
@@ -854,12 +841,8 @@
     margin-top: -58px;
   }
   .heroSticker {
-    width: 96px;
+    width: calc(92px * var(--stk-scale, 1));
   }
-  .heroSticker--tl { top: 15%; left: 3%; }
-  .heroSticker--tr { top: 16%; right: 3%; }
-  .heroSticker--bl { bottom: 25%; left: 2%; }
-  .heroSticker--br { bottom: 25%; right: 2%; }
   .heroControls {
     width: calc(100% - 40px);
     justify-content: space-between;
@@ -893,7 +876,9 @@
 @media (prefers-reduced-motion: reduce) {
   .heroSticker img,
   .subRocket,
-  .introSpark {
+  .introSpark,
+  .introLetter,
+  .introLetter::after {
     animation: none;
   }
 }

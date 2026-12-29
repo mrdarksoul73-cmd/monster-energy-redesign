@@ -26,6 +26,13 @@ export const PRODUCTS = [
       './assets/stickers/og-monster/3.png',
       './assets/stickers/og-monster/4.png',
     ],
+    // Asymmetric organic coordinates (desktop % left/top + scale multiplier + base rotation)
+    stickerLayout: [
+      { left: 13,  top: 17, size: 1.00, rot: -15, mLeft: 4,  mTop: 14, mSize: 0.90 },
+      { left: 74,  top: 30, size: 1.22, rot:  12, mLeft: 70, mTop: 22, mSize: 1.08 },
+      { left: 5,   top: 56, size: 0.86, rot:  11, mLeft: 2,  mTop: 55, mSize: 0.78 },
+      { left: 67,  top: 62, size: 0.94, rot: -10, mLeft: 72, mTop: 61, mSize: 0.86 },
+    ],
   },
   {
     id: 'white-monster',
@@ -51,6 +58,12 @@ export const PRODUCTS = [
       './assets/stickers/white-monster/2.png',
       './assets/stickers/white-monster/3.png',
       './assets/stickers/white-monster/4.png',
+    ],
+    stickerLayout: [
+      { left: 6.5, top: 27, size: 1.20, rot:  -8, mLeft: 2,  mTop: 20, mSize: 1.04 },
+      { left: 66,  top: 16, size: 0.94, rot:  14, mLeft: 71, mTop: 14, mSize: 0.84 },
+      { left: 14,  top: 63, size: 0.98, rot:  -6, mLeft: 6,  mTop: 59, mSize: 0.86 },
+      { left: 76,  top: 52, size: 1.10, rot:   9, mLeft: 70, mTop: 54, mSize: 0.98 },
     ],
   },
   {
@@ -78,6 +91,12 @@ export const PRODUCTS = [
       './assets/stickers/ultra-rosa/3.png',
       './assets/stickers/ultra-rosa/4.png',
     ],
+    stickerLayout: [
+      { left: 12,  top: 19, size: 1.06, rot: -12, mLeft: 4,  mTop: 15, mSize: 0.92 },
+      { left: 69,  top: 18, size: 1.18, rot:   6, mLeft: 68, mTop: 19, mSize: 1.06 },
+      { left: 4.5, top: 51, size: 0.94, rot:  15, mLeft: 2,  mTop: 53, mSize: 0.82 },
+      { left: 75,  top: 57, size: 1.04, rot: -14, mLeft: 71, mTop: 59, mSize: 0.92 },
+    ],
   },
   {
     id: 'java-mean-bean',
@@ -104,6 +123,12 @@ export const PRODUCTS = [
       './assets/stickers/java-mean-bean/3.png',
       './assets/stickers/java-mean-bean/4.png',
     ],
+    stickerLayout: [
+      { left: 7.5, top: 19, size: 1.14, rot:  -9, mLeft: 2,  mTop: 16, mSize: 1.00 },
+      { left: 76,  top: 26, size: 0.98, rot:  11, mLeft: 72, mTop: 22, mSize: 0.86 },
+      { left: 15,  top: 60, size: 0.92, rot:   7, mLeft: 5,  mTop: 58, mSize: 0.82 },
+      { left: 68,  top: 58, size: 1.16, rot: -12, mLeft: 68, mTop: 55, mSize: 1.02 },
+    ],
   },
   {
     id: 'ultra-red',
@@ -129,6 +154,12 @@ export const PRODUCTS = [
       './assets/stickers/ultra-red/2.png',
       './assets/stickers/ultra-red/3.png',
       './assets/stickers/ultra-red/4.png',
+    ],
+    stickerLayout: [
+      { left: 11.5, top: 24, size: 1.10, rot: -13, mLeft: 3,  mTop: 19, mSize: 0.96 },
+      { left: 68.5, top: 15, size: 0.92, rot:  16, mLeft: 71, mTop: 14, mSize: 0.82 },
+      { left: 5.5,  top: 58, size: 1.08, rot:   9, mLeft: 3,  mTop: 56, mSize: 0.94 },
+      { left: 75,   top: 49, size: 1.16, rot:  -8, mLeft: 69, mTop: 52, mSize: 1.02 },
     ],
   },
   {

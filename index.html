@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Monster Energy — Unofficial Concept Redesign | Firstpage Studio</title>
     <link rel="icon" type="image/png" href="./assets/brand/monster-claw-icon.png" />
+    <link rel="preload" href="./assets/fonts/Satoshi-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./src/styles/tokens.css" />
     <link rel="stylesheet" href="./src/styles/global.css" />
     <link rel="stylesheet" href="./src/styles/home.css" />
@@ -32,7 +34,7 @@
           <path d="M18 2C18 12 24 18 34 18C24 18 18 24 18 34C18 24 12 18 2 18C12 18 18 12 18 2Z" />
         </svg>
         <div class="introRow" aria-hidden="true">
-          <span class="introLetter">U</span><span class="introLetter">N</span><span class="introLetter">L</span><span class="introLetter">E</span><span class="introLetter">A</span><span class="introLetter">S</span><span class="introLetter">H</span>
+          <span class="introLetter" data-ch="U" style="--lt-c:#95d600;--lt-i:0;">U</span><span class="introLetter" data-ch="N" style="--lt-c:#88c1f8;--lt-i:1;">N</span><span class="introLetter" data-ch="L" style="--lt-c:#f6b1cf;--lt-i:2;">L</span><span class="introLetter" data-ch="E" style="--lt-c:#ffd372;--lt-i:3;">E</span><span class="introLetter" data-ch="A" style="--lt-c:#f28382;--lt-i:4;">A</span><span class="introLetter" data-ch="S" style="--lt-c:#95d600;--lt-i:5;">S</span><span class="introLetter" data-ch="H" style="--lt-c:#88c1f8;--lt-i:6;">H</span>
         </div>
         <div class="introRow introRow--mid">
           <span class="introSide">MONSTER</span>
@@ -199,10 +201,10 @@
           <div id="heroWatermark" class="heroWatermark" aria-hidden="true">ORIGINAL<br />GREEN</div>
 
           <div class="heroStickers" aria-hidden="true">
-            <div class="heroSticker heroSticker--tl"><img src="./assets/stickers/og-monster/1.png" alt="" /></div>
-            <div class="heroSticker heroSticker--tr"><img src="./assets/stickers/og-monster/2.png" alt="" /></div>
-            <div class="heroSticker heroSticker--bl"><img src="./assets/stickers/og-monster/3.png" alt="" /></div>
-            <div class="heroSticker heroSticker--br"><img src="./assets/stickers/og-monster/4.png" alt="" /></div>
+            <div class="heroSticker heroSticker--1" data-slot="0"><div class="heroStickerParallax"><img src="./assets/stickers/og-monster/1.png" alt="" /></div></div>
+            <div class="heroSticker heroSticker--2" data-slot="1"><div class="heroStickerParallax"><img src="./assets/stickers/og-monster/2.png" alt="" /></div></div>
+            <div class="heroSticker heroSticker--3" data-slot="2"><div class="heroStickerParallax"><img src="./assets/stickers/og-monster/3.png" alt="" /></div></div>
+            <div class="heroSticker heroSticker--4" data-slot="3"><div class="heroStickerParallax"><img src="./assets/stickers/og-monster/4.png" alt="" /></div></div>
           </div>
 
           <div class="heroCanWrap">
@@ -233,7 +235,7 @@
           </svg>
 
           <div class="heroIntroHeading">
-            <h1 class="h2">Monster? Energy?<br />What are we talking about?</h1>
+            <h1 class="h2">So what’s actually<br />inside the claw?</h1>
             <p class="heroIntroParen">(150–200 mg of real talk, zero fluff)</p>
           </div>
 
@@ -279,8 +281,32 @@
               <div class="dataCard__head">Ice-Cold Energy</div>
               <div class="dataCard__body">
                 <p class="dataCard__copy">Best cracked straight from the fridge. Shake gently if it’s Java.</p>
-                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
-                  <path d="M12 52C24 22 56 22 68 52" />
+                <svg class="dataCard__icon" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="40,30 48.66,35 48.66,45 40,50 31.34,45 31.34,35" />
+                  <g>
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
+                  <g transform="rotate(60 40 40)">
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
+                  <g transform="rotate(120 40 40)">
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
+                  <g transform="rotate(180 40 40)">
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
+                  <g transform="rotate(240 40 40)">
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
+                  <g transform="rotate(300 40 40)">
+                    <line x1="40" y1="9" x2="40" y2="30" />
+                    <path d="M31.5 14.5 L40 22.5 L48.5 14.5" />
+                  </g>
                 </svg>
               </div>
             </article>
@@ -291,12 +317,12 @@
               <defs>
                 <path id="marqueeArch" d="M -60 218 Q 720 12 1500 218" fill="none" />
               </defs>
-              <circle cx="240" cy="86" r="9" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
-              <circle cx="1190" cy="76" r="12" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
-              <circle cx="710" cy="36" r="6" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <circle cx="310" cy="198" r="8" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <circle cx="1140" cy="196" r="10" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
+              <circle cx="720" cy="162" r="6" fill="none" stroke="#0e0e0e" stroke-width="1.5" />
               <text>
                 <textPath id="curvedTextPath" href="#marqueeArch" startOffset="50%" text-anchor="middle">
-                  UNLEASH TH<tspan fill="#ffd372">E</tspan> <tspan fill="#88c1f8">B</tspan><tspan fill="#f6b1cf">E</tspan><tspan fill="#95d600">A</tspan><tspan fill="#f28382">S</tspan><tspan fill="#2b3d73">T</tspan>
+                  UNLEASH THE <tspan fill="#88c1f8">B</tspan><tspan fill="#f6b1cf">E</tspan><tspan fill="#95d600">A</tspan><tspan fill="#f28382">S</tspan><tspan fill="#2b3d73">T</tspan>
                 </textPath>
               </text>
             </svg>
@@ -304,17 +330,7 @@
         </div>
       </section>
 
-      <!-- SECTION 2: 50/50 Full-Bleed Hairline Lifestyle Duo -->
-      <section class="c-imagesDuo" aria-label="Lifestyle photography">
-        <div class="duoCell">
-          <img src="./assets/lifestyle/duo/duo-1.jpg" alt="Crushed ice, lime slices, and a chilled dark aluminum can rim in sunlight" loading="lazy" />
-        </div>
-        <div class="duoCell">
-          <img src="./assets/lifestyle/duo/duo-2.jpg" alt="Hands reaching for an iced coffee beside a skateboard on sunlit concrete steps" loading="lazy" />
-        </div>
-      </section>
-
-      <!-- SECTION 3: Oversized Cropped FLAVORS Word Band -->
+      <!-- SECTION 2: Oversized Unclipped FLAVORS Word Band -->
       <section class="c-wordParagraph">
         <div class="flavorsCropWord" aria-hidden="true">FLAVORS</div>
         <div class="flavorsLeadRow">
@@ -373,11 +389,10 @@
           <span>COLD CASES<br />ON REPEAT</span>
         </div>
 
-        <p class="subBodyCopy">Sign up for automatic delivery* and save 10% on every case.</p>
+        <p class="subBodyCopy">Sign up for automatic delivery and save 10% on every case.</p>
         <button class="btnOmbre subBtn" type="button" data-stub="Subscription configurator page is coming next!">
           <span>Subscribe</span>
         </button>
-        <p class="subFootnote">* We don’t deliver to orbit yet, but give us a minute…</p>
 
         <!-- Whimsical Rocket Illustration (matches yebramate bottom-left motif) -->
         <svg class="subRocket" viewBox="0 0 280 260" fill="none" aria-hidden="true">

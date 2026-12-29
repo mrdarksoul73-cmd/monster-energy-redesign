@@ -360,18 +360,23 @@ body.bandeau-closed .sousMenu {
   padding-top: 16px;
 }
 
+#learnMenu {
+  padding: 84px var(--gutter) 22px;
+}
 .learnMenuGrid {
+  max-width: 980px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 .learnCard__frame {
-  aspect-ratio: 1.12;
+  aspect-ratio: 1.42;
   border: var(--border-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 14px;
   overflow: hidden;
   transition: transform 0.22s ease;
 }
@@ -379,16 +384,16 @@ body.bandeau-closed .sousMenu {
   transform: translateY(-3px);
 }
 .learnCard__frame svg {
-  width: 68%;
-  height: 68%;
+  width: 78%;
+  height: 78%;
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .learnCard:hover .learnCard__frame svg {
   transform: scale(1.08) rotate(-3deg);
 }
 .learnCard__label {
-  margin-top: 10px;
-  font-size: 17px;
+  margin-top: 8px;
+  font-size: 15px;
   font-weight: 400;
 }
 

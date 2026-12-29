@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export class HeroCanViewer {
-  constructor(canvas, flavors, { reducedMotion = false } = {}) {
+  constructor(canvas, flavors, { reducedMotion = false, initialFlavorId = null, autoStart = true } = {}) {
     this.canvas = canvas;
     this.flavors = flavors;
     this.reducedMotion = reducedMotion;
@@ -20,16 +20,31 @@ export class HeroCanViewer {
     this.transitionAngle = 0;
     this.transitionScale = 1;
     this.rafId = null;
+    this.running = false;
     this.clock = new THREE.Clock();
 
     this.initScene();
     this.bindEvents();
-    this.loadFlavor(flavors[0].id);
-    // Preload remaining 4 cans smoothly in the background
-    setTimeout(() => {
-      flavors.slice(1).forEach((f) => this.preload(f));
-    }, 600);
-    this.start();
+    this.initialReady = this.loadFlavor(initialFlavorId || flavors[0].id);
+    if (autoStart) this.start();
+  }
+
+  preloadRemaining() {
+    const rest = this.flavors.filter((f) => !this.cache.has(f.id));
+    let i = 0;
+    const step = () => {
+      if (i >= rest.length) return;
+      const f = rest[i++];
+      this.preload(f)
+        .catch(() => {})
+        .finally(() => {
+          const schedule = window.requestIdleCallback
+            ? (cb) => window.requestIdleCallback(cb, { timeout: 900 })
+            : (cb) => setTimeout(cb, 260);
+          schedule(() => setTimeout(step, 140));
+        });
+    };
+    step();
   }
 
   initScene() {
@@ -137,11 +152,15 @@ export class HeroCanViewer {
     this.activeGroup = incoming;
     this.stageGroup.add(incoming);
 
-    // Smooth spin-in flourish that decays cleanly back to exact 0° dead-center
+    // Pre-compile shaders & render one frame once loaded so reveal never stutters
     this.spinOffset = 0;
     this.spinVel = 0;
-    this.transitionAngle = direction * (this.reducedMotion ? 0 : -Math.PI * 0.72);
-    this.transitionScale = this.reducedMotion ? 1 : 0.86;
+    this.transitionAngle = outgoing && !this.reducedMotion ? direction * -Math.PI * 0.72 : 0;
+    this.transitionScale = outgoing && !this.reducedMotion ? 0.86 : 1;
+    if (!this.running) {
+      this.renderer.compile(this.scene, this.camera);
+      this.renderer.render(this.scene, this.camera);
+    }
   }
 
   setScrollProgress(p) {
@@ -198,7 +217,11 @@ export class HeroCanViewer {
   }
 
   start() {
+    if (this.running) return;
+    this.running = true;
+    this.clock.getDelta();
     const tick = () => {
+      if (!this.running) return;
       this.rafId = requestAnimationFrame(tick);
       const t = this.clock.getElapsedTime();
 
@@ -229,6 +252,7 @@ export class HeroCanViewer {
   }
 
   destroy() {
+    this.running = false;
     cancelAnimationFrame(this.rafId);
     window.removeEventListener('resize', this._onResize);
     window.removeEventListener('pointerup', this._onPointerUp);
