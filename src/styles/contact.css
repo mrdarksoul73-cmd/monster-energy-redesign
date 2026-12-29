@@ -1,4 +1,4 @@
-/* Contact Page — Pastel Pink Canvas (#f6b1cf) + Editorial Hairline Split */
+/* Contact Page — Pastel Pink Canvas (#f6b1cf) + Centered Direct Desk Card */
 
 html.contactPage,
 body.contactPage {
@@ -20,7 +20,7 @@ body.contactPage {
 /* Header */
 .contactHero {
   max-width: 820px;
-  margin: 0 auto clamp(34px, 4.5vw, 56px);
+  margin: 0 auto clamp(34px, 4.5vw, 52px);
   text-align: center;
 }
 
@@ -52,27 +52,23 @@ body.contactPage {
   color: var(--ink-soft);
 }
 
-/* 2-Column Split */
+/* Centered Single-Column Stack */
 .contactGrid {
-  max-width: 1120px;
+  max-width: 680px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: clamp(20px, 2.8vw, 34px);
-  align-items: start;
 }
 
 .contactInfoCol {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .contactCard {
   background: var(--bg-cream);
   border: var(--border-ink);
   border-radius: var(--radius-panel);
-  padding: 24px 26px;
+  padding: 24px 28px;
 }
 
 .contactCard--pigeon {
@@ -83,16 +79,16 @@ body.contactPage {
 .pigeonBanner {
   background: var(--accent-yellow);
   border-bottom: var(--border-ink);
-  padding: 22px 24px;
+  padding: 26px 28px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .pigeonBanner svg {
-  flex: 0 0 96px;
-  width: 96px;
-  height: 96px;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
 }
 
 .pigeonBanner__tag {
@@ -112,13 +108,13 @@ body.contactPage {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.05;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.04;
   text-transform: uppercase;
 }
 
 .contactCard__body {
-  padding: 22px 24px 24px;
+  padding: 24px 28px 28px;
 }
 
 .contactEmailRow {
@@ -127,12 +123,12 @@ body.contactPage {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
   border-bottom: var(--border-ink);
 }
 
 .contactEmailLink {
-  font-size: clamp(16px, 1.3vw, 20px);
+  font-size: clamp(17px, 1.45vw, 22px);
   font-weight: 500;
   word-break: break-word;
   text-decoration: underline;
@@ -140,13 +136,13 @@ body.contactPage {
 }
 
 .copyBtn {
-  height: 36px;
-  padding: 0 16px;
+  height: 38px;
+  padding: 0 18px;
   border-radius: var(--radius-pill);
   border: var(--border-ink);
   background: var(--surface-white);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -159,12 +155,12 @@ body.contactPage {
 }
 
 .contactMetaList {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .contactMetaList li {
@@ -172,7 +168,7 @@ body.contactPage {
   align-items: baseline;
   justify-content: space-between;
   gap: 14px;
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .contactMetaList span {
@@ -209,229 +205,16 @@ body.contactPage {
   color: var(--ink-soft);
 }
 
-.contactQuickLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.contactChipLink {
-  height: 36px;
-  padding: 0 15px;
-  border-radius: var(--radius-pill);
-  border: var(--border-ink);
-  background: var(--surface-white);
-  font-size: 13px;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.16s ease, color 0.16s ease;
-}
-
-.contactChipLink:hover {
-  background: var(--ink);
-  color: var(--surface-white);
-}
-
-/* Right Form Card */
-.contactFormCard {
-  background: var(--surface-white);
-  border: var(--border-ink);
-  border-radius: var(--radius-panel);
-  padding: clamp(24px, 3vw, 38px);
-}
-
-.contactForm__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.contactForm__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(24px, 2.2vw, 34px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.demoBadge {
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  border: var(--border-ink);
-  background: var(--accent-sage);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.topicRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.topicPill {
-  height: 38px;
-  padding: 0 16px;
-  border-radius: var(--radius-pill);
-  border: var(--border-ink);
-  background: var(--bg-cream);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.16s ease, color 0.16s ease;
-}
-
-.topicPill:hover {
-  background: var(--accent-yellow);
-}
-
-.topicPill.is-active {
-  background: var(--ink);
-  color: var(--surface-white);
-}
-
-.fieldGroup {
-  margin-bottom: 18px;
-}
-
-.fieldRow {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.fieldLabel {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.fieldInput,
-.fieldTextarea {
-  width: 100%;
-  border: var(--border-ink);
-  border-radius: 12px;
-  background: var(--bg-cream);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 15.5px;
-  line-height: 1.4;
-  padding: 13px 15px;
-  transition: background 0.15s ease, outline-color 0.15s ease;
-}
-
-.fieldInput:focus,
-.fieldTextarea:focus {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  background: var(--surface-white);
-}
-
-.fieldTextarea {
-  min-height: 138px;
-  resize: vertical;
-}
-
-.fieldError {
-  margin: 6px 0 0;
-  font-size: 13px;
-  color: #b3122c;
-  font-weight: 500;
-  min-height: 18px;
-}
-
-.contactSubmit {
-  width: 100%;
-  --btn-bg: var(--accent-yellow);
-  --btn-ink: var(--ink);
-  --btn-shadow: var(--ink);
-}
-
-.formFootnote {
-  margin: 14px 0 0;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-60);
-  text-align: center;
-}
-
-/* Confirmation State */
-.contactSuccess {
-  text-align: center;
-  padding: 18px 8px;
-}
-
-.contactSuccess__icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  border: var(--border-ink);
-  background: var(--accent-sage);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.contactSuccess__title {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(26px, 2.5vw, 36px);
-  text-transform: uppercase;
-}
-
-.contactSuccess__summary {
-  margin: 16px auto 22px;
-  max-width: 460px;
-  padding: 16px 18px;
-  border: var(--border-ink);
-  border-radius: 14px;
-  background: var(--bg-cream);
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.contactSuccess__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-@media (max-width: 880px) {
-  .contactGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 600px) {
   .contactMain {
     padding: 108px var(--gutter) 56px;
   }
-  .fieldRow {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
   .pigeonBanner {
     flex-direction: column;
     text-align: center;
+  }
+  .contactCard,
+  .contactCard__body {
+    padding: 20px;
   }
 }

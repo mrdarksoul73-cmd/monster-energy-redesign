@@ -73,11 +73,7 @@ html.curtain-hold #transition {
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
   background: transparent;
-  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-}
-body.logoNeg:not(.menu-open) .headerLogoWrap {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(14, 14, 14, 0.14);
+  transition: transform 0.25s ease;
 }
 .headerLogoWrap:hover {
   transform: scale(1.03);

@@ -165,8 +165,7 @@
         <p class="contactLead">Questions about the concept build, flavors, or want a site like this for your brand? Drop a note — the pigeon delivers fast.</p>
       </section>
 
-      <section class="contactGrid" aria-label="Contact details and message form">
-        <!-- Left Info Column -->
+      <section class="contactGrid" aria-label="Contact details">
         <div class="contactInfoCol">
           <article class="contactCard contactCard--pigeon">
             <div class="pigeonBanner">
@@ -200,82 +199,9 @@
           </article>
 
           <article class="contactCard">
-            <p class="contactCard__kicker">Quick answers first</p>
-            <p class="contactCard__copy">Looking for caffeine mg, Zero Sugar vs OG comparisons, pack discounts, or how the recurring drop works?</p>
-            <div class="contactQuickLinks">
-              <a class="contactChipLink" href="./faq.html" data-nav-page>Browse FAQ →</a>
-              <a class="contactChipLink" href="./ingredients.html" data-nav-page>See ingredients →</a>
-              <a class="contactChipLink" href="./account.html" data-nav-page>Demo account →</a>
-            </div>
-          </article>
-
-          <article class="contactCard">
             <p class="contactCard__kicker">Unofficial concept note</p>
             <p class="contactCard__copy">This storefront is a portfolio redesign created by Firstpage Studio and is not affiliated with Monster Beverage Corporation. For official product inquiries, visit monsterenergy.com.</p>
           </article>
-        </div>
-
-        <!-- Right Interactive Form Column -->
-        <div class="contactFormCard">
-          <div id="contactFormWrap">
-            <div class="contactForm__head">
-              <h2 class="contactForm__title">Send a note</h2>
-              <span class="demoBadge">Client-side demo</span>
-            </div>
-
-            <form id="contactForm" novalidate>
-              <div class="fieldGroup">
-                <span class="fieldLabel" id="topicLabel">Topic</span>
-                <div class="topicRow" role="radiogroup" aria-labelledby="topicLabel">
-                  <button type="button" class="topicPill is-active" data-topic="General">General</button>
-                  <button type="button" class="topicPill" data-topic="Flavors & Info">Flavors &amp; Info</button>
-                  <button type="button" class="topicPill" data-topic="Portfolio / Hire Me">Portfolio / Hire Me</button>
-                  <button type="button" class="topicPill" data-topic="Feedback">Feedback</button>
-                </div>
-              </div>
-
-              <div class="fieldRow">
-                <div class="fieldGroup">
-                  <label class="fieldLabel" for="contactName">Name</label>
-                  <input id="contactName" class="fieldInput" name="name" type="text" placeholder="Alex Rivera" autocomplete="name" required />
-                  <p class="fieldError" id="errName"></p>
-                </div>
-                <div class="fieldGroup">
-                  <label class="fieldLabel" for="contactEmail">Email</label>
-                  <input id="contactEmail" class="fieldInput" name="email" type="email" placeholder="alex@example.com" autocomplete="email" required />
-                  <p class="fieldError" id="errEmail"></p>
-                </div>
-              </div>
-
-              <div class="fieldGroup">
-                <label class="fieldLabel" for="contactMessage">Message</label>
-                <textarea id="contactMessage" class="fieldTextarea" name="message" placeholder="Tell us what you are looking for or what you liked on the redesign..." required></textarea>
-                <p class="fieldError" id="errMessage"></p>
-              </div>
-
-              <button class="btnOmbre contactSubmit" type="submit">
-                <span>Send message →</span>
-              </button>
-              <p class="formFootnote">No backend server is attached — submitting previews your message locally and gives you a one-click email link.</p>
-            </form>
-          </div>
-
-          <div id="contactSuccess" class="contactSuccess" hidden>
-            <div class="contactSuccess__icon" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
-            </div>
-            <h2 class="contactSuccess__title">Message queued</h2>
-            <p class="contactCard__copy">Demo mode confirmed — nothing was sent to a server yet. Open it pre-filled in your email app to reach Firstpage Studio directly.</p>
-            <div id="contactSuccessSummary" class="contactSuccess__summary"></div>
-            <div class="contactSuccess__actions">
-              <a id="mailtoLaunchBtn" class="btnOmbre btnOmbre--sm" href="mailto:samalarohith01@gmail.com" style="--btn-bg:#ffd372;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
-                <span>Open in email app →</span>
-              </a>
-              <button id="contactResetBtn" class="btnOmbre btnOmbre--sm" type="button" style="--btn-bg:#ffffff;--btn-ink:#0e0e0e;--btn-shadow:#0e0e0e;">
-                <span>Write another</span>
-              </button>
-            </div>
-          </div>
         </div>
       </section>
     </main>
