@@ -154,6 +154,23 @@ body.heroDark:not(.logoNeg):not(.menu-open) .headerLogo {
   border-color: var(--ink);
 }
 
+.navCircle.is-current-account {
+  background: var(--accent-yellow);
+  border-color: var(--ink);
+}
+
+.navCircle.is-signed-in::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent-acid);
+  border: 1.5px solid var(--ink);
+}
+
 .navCircle svg {
   width: 21px;
   height: 21px;

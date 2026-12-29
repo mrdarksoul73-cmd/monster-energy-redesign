@@ -110,7 +110,7 @@ const LEARN_CARDS = [
   {
     label: 'Contact',
     bg: '#f6b1cf',
-    note: 'Contact Firstpage Studio: samalarohith01@gmail.com',
+    href: './contact.html',
     svg: `<svg viewBox="0 0 160 160" fill="none">
       <path d="M68 122v22M88 122v22M60 144h16M80 144h16" stroke="#e72f63" stroke-width="4" stroke-linecap="round"/>
       <ellipse cx="82" cy="90" rx="34" ry="30" fill="#2b3d73" stroke="#0e0e0e" stroke-width="4"/>
@@ -329,9 +329,23 @@ export function initShell({ setLenisLocked, onSelectFlavor } = {}) {
     showToast('Portfolio demo — checkout simulated!');
   });
 
-  document.getElementById('accountBtn')?.addEventListener('click', () => {
-    showToast('Portfolio demo — accounts disabled');
-  });
+  const accountBtn = document.getElementById('accountBtn');
+  if (accountBtn) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('monster_yebramate_account_v1') || 'null');
+      if (saved && saved.email) {
+        accountBtn.classList.add('is-signed-in');
+        accountBtn.setAttribute('aria-label', `Account (${saved.name || saved.email})`);
+      }
+    } catch {}
+    accountBtn.addEventListener('click', () => {
+      if (window.location.pathname.endsWith('/account.html') || window.location.pathname.endsWith('/account')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      navigateWithCurtain('./account.html');
+    });
+  }
 
   document.getElementById('backToTopBtn')?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
