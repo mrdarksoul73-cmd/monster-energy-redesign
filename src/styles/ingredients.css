@@ -186,25 +186,52 @@
   justify-content: center;
 }
 
-.ingRevealCard {
+.ingRevealCardWrap {
   position: relative;
   z-index: 3;
-  width: clamp(290px, 31vw, 390px);
-  aspect-ratio: 3 / 4;
+  width: clamp(300px, 32vw, 400px);
+  will-change: transform;
+}
+
+.ingRevealCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 3 / 3.95;
   background: var(--ing-bg, #181c18);
   color: var(--ing-ink, #fef7e6);
   border: var(--border-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(28px, 3.2vw, 42px);
-  will-change: transform;
+  padding: 20px;
+  overflow: hidden;
   transition: background 0.35s ease;
+}
+.ingRevealCard__wm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 300;
+  font-size: clamp(68px, 6.4vw, 102px);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: currentColor;
+  opacity: 0.085;
+  pointer-events: none;
+  user-select: none;
+  padding: 0 12px;
 }
 .ingRevealCard__badge {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid currentColor;
@@ -212,17 +239,67 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.9;
+  opacity: 0.92;
 }
-.ingRevealCard img {
-  max-height: 84%;
-  max-width: 84%;
+.ingRevealCard__can {
+  position: relative;
+  z-index: 3;
+  max-height: 89%;
+  max-width: 90%;
   width: auto;
   object-fit: contain;
   transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 0.9, 0.28, 1);
 }
-.ingRevealCard:hover img {
-  transform: scale(1.04) rotate(-2deg);
+.ingRevealCardWrap:hover .ingRevealCard__can {
+  transform: scale(1.04) rotate(-2.5deg);
+}
+
+/* Corner Risograph Stickers breaking cleanly outside frame */
+.ingCardSticker {
+  position: absolute;
+  z-index: 4;
+  width: clamp(82px, 8.2vw, 122px);
+  height: auto;
+  pointer-events: none;
+  will-change: transform;
+}
+.ingCardSticker--a {
+  top: -30px;
+  right: -36px;
+  transform: rotate(12deg);
+}
+
+/* Corner Calorie Seal Stamp */
+.ingRevealSeal {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  z-index: 5;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--accent-coral);
+  border: var(--border-ink);
+  color: var(--surface-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+.ingRevealSeal__val {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+}
+.ingRevealSeal__unit {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.92;
 }
 
 .ingRevealText {
@@ -230,14 +307,14 @@
   left: 50%;
   top: 50%;
   z-index: 1;
-  width: min(460px, 44vw);
+  width: min(470px, 44vw);
   text-align: left;
   padding: 12px 6px;
   opacity: 0;
   will-change: transform, opacity;
 }
 .ingRevealText__eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -245,7 +322,7 @@
   color: var(--ink-60);
 }
 .ingRevealText__title {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-weight: 300;
   font-size: clamp(36px, 4vw, 60px);
   line-height: 0.94;
@@ -253,11 +330,49 @@
   text-transform: uppercase;
   color: var(--ink);
 }
+.ingRevealText__notes {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-forest);
+}
 .ingRevealText__copy {
-  margin: 0 0 24px;
-  font-size: clamp(16px, 1.3vw, 20px);
-  line-height: 1.48;
+  margin: 0 0 20px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.46;
   color: var(--ink-soft);
+}
+.ingQuickStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+  margin-bottom: 22px;
+  padding: 12px 0;
+}
+.ingQuickStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 14px;
+  border-right: 1px solid var(--ink-20);
+}
+.ingQuickStat:first-child { padding-left: 0; }
+.ingQuickStat:last-child { border-right: 0; padding-right: 0; }
+.ingQuickStat__val {
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.ingQuickStat__lbl {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-60);
 }
 .ingRevealText__actions {
   display: flex;
@@ -312,16 +427,23 @@
   border-bottom: var(--border-ink);
 }
 .pillarCard__body {
+  position: relative;
   flex: 1;
   padding: 24px 22px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 20px;
+}
+.pillarCard__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 .pillarCard__stat {
   font-weight: 300;
-  font-size: clamp(36px, 3.2vw, 50px);
+  font-size: clamp(36px, 3.2vw, 52px);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -330,11 +452,19 @@
   margin-left: 5px;
   opacity: 0.8;
 }
+.pillarCard__icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  color: var(--pillar-icon, var(--ink));
+  opacity: 0.92;
+}
 .pillarCard__copy {
   margin: 0;
   font-size: 15px;
   line-height: 1.44;
   color: var(--ink-soft);
+  max-width: 90%;
 }
 
 /* ============================================================================
@@ -400,7 +530,69 @@
 }
 
 /* ============================================================================
-   5. Bottom CTA Band (Link to Shop & Upcoming FAQ)
+   5. Editorial Photography Teaser (Reusing chilled tonic portrait)
+   ============================================================================ */
+.ingPhotoTeaser {
+  padding: clamp(54px, 6vw, 88px) var(--gutter) 12px;
+  background: var(--bg-cream);
+}
+.ingPhotoTeaser__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: center;
+}
+.ingPhotoTeaser__frame {
+  border: var(--border-ink);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--surface-white);
+  transform: rotate(-1.5deg);
+  transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.28, 1);
+}
+.ingPhotoTeaser__frame:hover {
+  transform: rotate(0deg);
+}
+.ingPhotoTeaser__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ingPhotoTeaser__tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: var(--border-ink);
+  background: var(--accent-sage);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ingPhotoTeaser__title {
+  margin: 0 0 18px;
+  font-weight: 300;
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.ingPhotoTeaser__copy p {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.ingPhotoTeaser__sub {
+  color: var(--ink-60) !important;
+  font-size: 15px !important;
+}
+
+/* ============================================================================
+   6. Bottom CTA Band (Link to Shop & Upcoming FAQ)
    ============================================================================ */
 .ingCtaBand {
   padding: clamp(56px, 6vw, 88px) var(--gutter);
@@ -436,10 +628,20 @@
   .ingRevealStage {
     flex-direction: column;
     min-height: auto;
-    gap: 28px;
+    gap: 38px;
   }
-  .ingRevealCard {
-    width: min(340px, 86vw);
+  .ingRevealCardWrap {
+    width: min(330px, 84vw);
+  }
+  .ingCardSticker {
+    width: 74px;
+  }
+  .ingCardSticker--a { top: -20px; right: -16px; }
+  .ingRevealSeal {
+    width: 70px;
+    height: 70px;
+    right: -10px;
+    bottom: -14px;
   }
   .ingRevealText {
     position: static;
@@ -449,8 +651,22 @@
     transform: none !important;
     text-align: center;
   }
+  .ingQuickStats {
+    text-align: center;
+  }
+  .ingQuickStat {
+    padding: 0 8px;
+  }
   .ingRevealText__actions {
     justify-content: center;
+  }
+  .ingPhotoTeaser__inner {
+    grid-template-columns: 1fr;
+  }
+  .ingPhotoTeaser__frame {
+    max-width: 400px;
+    margin: 0 auto;
+    transform: rotate(0deg);
   }
 }
 
