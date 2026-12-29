@@ -93,7 +93,7 @@ const LEARN_CARDS = [
   {
     label: 'FAQ',
     bg: '#88c1f8',
-    note: 'FAQ page — coming next!',
+    href: './faq.html',
     svg: `<svg viewBox="0 0 160 160" fill="none">
       <rect x="34" y="54" width="96" height="68" rx="18" fill="#2b3d73"/>
       <path d="M52 120l-6 20 26-20Z" fill="#2b3d73"/>
