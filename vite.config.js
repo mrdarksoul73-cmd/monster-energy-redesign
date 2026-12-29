@@ -11,6 +11,7 @@ export default defineConfig({
         product: resolve(__dirname, 'product.html'),
         subscribe: resolve(__dirname, 'subscribe.html'),
         ingredients: resolve(__dirname, 'ingredients.html'),
+        faq: resolve(__dirname, 'faq.html'),
       },
     },
   },
