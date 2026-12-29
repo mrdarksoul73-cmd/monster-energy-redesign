@@ -322,10 +322,10 @@ body.heroDark:not(.logoNeg):not(.menu-open) .headerLogo {
   padding: 84px var(--gutter) 22px;
 }
 .learnMenuGrid {
-  max-width: 980px;
+  max-width: 740px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .learnCard__frame {
